@@ -1,0 +1,11 @@
+{
+  "checks": [
+    "Cloud_Frame_Architecture_v0.3.docx: OOXML validation PASS; ZIP/XML/relationship checks PASS; 9 source image assets preserved.",
+    "Cloud_Frame_Engineering_Handbook_v0.3.docx: OOXML validation PASS; ZIP/XML/relationship checks PASS; 0 source image assets preserved.",
+    "Cloud_Frame_PRD_v0.3.docx: OOXML validation PASS; ZIP/XML/relationship checks PASS; 0 source image assets preserved.",
+    "Cloud_Frame_Review_and_Change_Log_v0.3.docx: OOXML and ZIP/XML/relationship checks PASS.",
+    "Cloud_Frame_Roadmap_v0.3.docx: OOXML validation PASS; ZIP/XML/relationship checks PASS; 1 source image assets preserved.",
+    "Cloud_Frame_SRS_v0.3.docx: OOXML validation PASS; ZIP/XML/relationship checks PASS; 22 source image assets preserved."
+  ],
+  "traceability": "104 unique requirements and tests; all Not run"
+}

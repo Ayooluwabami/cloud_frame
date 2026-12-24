@@ -1,0 +1,33 @@
+{
+  "name": "cloud-frame",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.14"
+  },
+  "scripts": {
+    "setup:local": "node scripts/local-db.mjs start && node scripts/local-env.mjs && npm run db:migrate",
+    "db:start": "node scripts/local-db.mjs start",
+    "db:stop": "node scripts/local-db.mjs stop",
+    "db:migrate": "node --import tsx scripts/migrate.ts",
+    "dev": "node --import tsx apps/api/main.ts",
+    "worker": "node --import tsx apps/worker/main.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test --test-concurrency=1 tests/*.test.ts",
+    "check": "npm run typecheck && npm run contract:check && npm test",
+    "contract:check": "node --import tsx scripts/check-contract.ts",
+    "contract:generate": "node --import tsx scripts/generate-contract.ts"
+  },
+  "dependencies": {
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1",
+    "pg": "8.23.1"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "@types/pg": "8.23.1",
+    "tsx": "4.23.16",
+    "typescript": "5.9.3"
+  }
+}

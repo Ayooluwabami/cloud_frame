@@ -1,0 +1,21 @@
+# Documentation index
+
+## Read first
+
+1. [Implementation status and backlog](backlog/IMPLEMENTATION.md)
+2. [First workflow and state transitions](design/FIRST_WORKFLOW.md)
+3. [Mac development decisions](adr/ADR-002-MAC-FOUNDATION.md)
+4. [API behaviour](design/API.md) and [OpenAPI 3.1](../packages/contracts/openapi.json)
+5. [Database design](design/DATABASE.md)
+6. [Windows session handoff](WINDOWS_HANDOFF.md)
+7. [Verification evidence](evidence/FOUNDATION_VALIDATION.md)
+
+## Preserved planning baseline
+
+The original five v0.2 documents remain at the repository root. The reviewed [v0.3 pack](../v0.3/README.md) remains unchanged, with clean revisions, PDFs, change log and 104-requirement traceability register. No historical test is marked passed simply because a simulation test now exists. The implementation matrix links the subset exercised here and its limits.
+
+The [M0 discovery kit](../M0_Discovery/README.md) remains available. Hardware inventory and owner-specific worksheets are local-only and ignored by Git. Laptop A reported 8 GB RAM and 4 cores/8 threads; the later user photo showed Task Manager virtualization Enabled. This is an owner-supplied observation, not a successful guest test. Windows preservation/backup, physical checks and network validation remain pending.
+
+## Ownership
+
+PRD defines product outcomes; SRS defines mandatory behaviour; Architecture defines system boundaries; Roadmap defines gate sequencing; Handbook supplies illustrative contracts. ADR-002 records this development-only slice and its departures/deferrals. Function IDs are responsibilities, not staffed departments. Founder approval and independent assurance are not implied by authoring code or running tests.

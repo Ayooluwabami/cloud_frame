@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-23",
+  "status": "Proposed refinement; no runtime tests performed",
+  "sources": {
+    "Cloud_Frame_Architecture_v0.2.docx": "bb709964195b75904902212537451aacf4918faf6d09ad8fa94e4f3147d49079",
+    "Cloud_Frame_Engineering_Handbook_v0.2.docx": "d2b4675b1a1cc395af359c80d8b9c816b9ad352c11b6615ca0fab133a821c3fb",
+    "Cloud_Frame_PRD_v0.2.docx": "9268841f67ad43c4c4ee2af486fa58bb342f42bff8333c6d86a8da7ee3803408",
+    "Cloud_Frame_Roadmap_v0.2.docx": "95b612e7591b56daf6c79266ca6d33bb68628dc7fd521ca179d17e5b3eb273be",
+    "Cloud_Frame_SRS_v0.2.docx": "2f852427a2fa8150543bfa061d45998bb93f2f8a61248e71ec82b13806fbb5af"
+  },
+  "outputs": {
+    "Cloud_Frame_Architecture_v0.3.docx": "2422651da67f3aff40011695d2dc5d54632a1655f623b1903b384dfe3d37d272",
+    "Cloud_Frame_Architecture_v0.3.pdf": "aded0ff952e0423e761a7ef33380a31dbf2c0c3105d7d6ee56a849fe647feb59",
+    "Cloud_Frame_Engineering_Handbook_v0.3.docx": "2bafca7f062856ac71c8540720f71d6097982ffce8e54046d4f3675076877bf4",
+    "Cloud_Frame_Engineering_Handbook_v0.3.pdf": "c48e92bf47aa49da4a58f89fcdb0557ad9f4b7597654fdd1cc9d51e8df366049",
+    "Cloud_Frame_PRD_v0.3.docx": "abe358cfd218767cbb28c95ec151dbd0f9266a77f7ccf9823a237a17a5457931",
+    "Cloud_Frame_PRD_v0.3.pdf": "ad6a5dc78b3aef726ee2108c86632dc0a520da8946090db0d8a6ed6ef5f2f60c",
+    "Cloud_Frame_Requirements_Traceability_v0.3.csv": "cd2e2168329cd3e074b7c5aec5216032a518129a253e7aa4a4b65eeeb9b460ea",
+    "Cloud_Frame_Review_and_Change_Log_v0.3.docx": "2b0f5724618360339b308f4110f3eab42a110020485638a119bb81939006f368",
+    "Cloud_Frame_Review_and_Change_Log_v0.3.md": "1a6defe9a283ca98dd4a0a55abd8b6ad55ea2c4c5991c48a768851693fafed92",
+    "Cloud_Frame_Review_and_Change_Log_v0.3.pdf": "ceb7704053a992224aaa087e194cd752ca4ff0063af608041bc1c2bae9840cb1",
+    "Cloud_Frame_Roadmap_v0.3.docx": "1f6d90bc3c4f436311b8f7bf6297b9aaa05ab1718c18c452529051fe72164dbb",
+    "Cloud_Frame_Roadmap_v0.3.pdf": "6a7d74e15dfb72de8bd7c2fbe704fe59e59080ec69796bc45f86c87f4ec057bf",
+    "Cloud_Frame_SRS_v0.3.docx": "18f992bb9141b292900437362d2d3f85f1fe3196704799b56096928b487e7437",
+    "Cloud_Frame_SRS_v0.3.pdf": "fe9f29f5e2aa2679a4a6378bc3c4b56db70068971a1945f5be31f209003df04a",
+    "README.md": "0b1a538f7d29bd4cbf483b730914bc0e363324b268efec544a2a173d041eda46",
+    "VALIDATION.md": "78b8eb384a5a0a5dac63bbe77d8ef6917a1993d30253eec6ba967db8dcd09cff",
+    "checks.json": "e1bcb45b5a03b65e90d26a2f886ecdd31b18808dbe068ac4ac68ee77077cb6da",
+    "document_edits.json": "c135767fd94db5a6d4269a12f6a8f5b8ea38236e2023879439c7c1f1d6b2d12a"
+  },
+  "requirements": 104
+}

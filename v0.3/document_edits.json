@@ -1,0 +1,158 @@
+[
+  {
+    "document": "Cloud_Frame_Architecture_v0.2.docx",
+    "before": "writes operation and reservation in one transaction.",
+    "after": "selects an eligible node and writes operation plus project/node reservations in one transaction (CF-X07).",
+    "matches": 1
+  },
+  {
+    "document": "Cloud_Frame_Architecture_v0.2.docx",
+    "before": "Worker leases durable job, selects node, requests deterministic runtime ID.",
+    "after": "Worker leases the durable job, validates the committed node assignment and resource generation, and requests the deterministic runtime ID.",
+    "matches": 1
+  },
+  {
+    "document": "Cloud_Frame_Architecture_v0.2.docx",
+    "before": "managed Kubernetes, functions/event routing",
+    "after": "Kubernetes maturity, functions/event routing",
+    "matches": 1
+  },
+  {
+    "document": "Cloud_Frame_Engineering_Handbook_v0.2.docx",
+    "before": "M0 inventory and decision worksheet",
+    "after": "M0-A discovery and M0-B validation worksheet",
+    "matches": 1
+  },
+  {
+    "document": "Cloud_Frame_Engineering_Handbook_v0.2.docx",
+    "before": "\"state\": \"requested\",",
+    "after": "\"state\": \"queued\",",
+    "matches": 1
+  },
+  {
+    "document": "Cloud_Frame_Engineering_Handbook_v0.2.docx",
+    "before": "Actions: POST instance/{id}/actions with start, stop or restart; DELETE instance/{id} with explicit deletion policy.",
+    "after": "Actions: POST /v1/projects/{projectId}/instances/{instanceId}/actions with start, stop or restart; DELETE /v1/projects/{projectId}/instances/{instanceId}, retaining persistent volumes unless an explicit validated policy selects owned volumes for deletion.",
+    "matches": 1
+  },
+  {
+    "document": "Cloud_Frame_Engineering_Handbook_v0.2.docx",
+    "before": "id, project_id, actor, action, key, hash, resource_id, lease_until, attempts, status, error_code; unique scoped idempotency key.",
+    "after": "id, project_id, actor, method, route, target, key, hash, resource_id, lease_owner, lease_until, generation, attempts, status, error_code; unique scoped idempotency key (CF-X09).",
+    "matches": 1
+  },
+  {
+    "document": "Cloud_Frame_Engineering_Handbook_v0.2.docx",
+    "before": "Check actor and project; lock applicable capacity/quota or use a concurrency-safe transaction strategy; check remaining capacity; insert resource intent, reservation and operation (or return prior operation).",
+    "after": "Check actor and project; select an eligible node; lock applicable project quota and node capacity or use an equivalent concurrency-safe transaction; check remaining capacity; insert resource intent, project/node reservations and operation together (or return the authorized prior operation).",
+    "matches": 1
+  },
+  {
+    "document": "Cloud_Frame_Engineering_Handbook_v0.2.docx",
+    "before": "All mandatory integrated tests pass before V1; a blocked custom-workload test means the feature is disabled rather than passed.",
+    "after": "All required V1 and mandatory platform tests pass before M5; an optional custom-workload test may remain blocked only with enforced feature exclusion. Never record a disabled feature as a passed test (CF-X16).",
+    "matches": 1
+  },
+  {
+    "document": "Cloud_Frame_Engineering_Handbook_v0.2.docx",
+    "before": "Verify own data backed up and wipe approval; identify separate backup destination.",
+    "after": "Verify owned data backup and restore sample; identify separate backup destination; seek wipe approval only if a wipe is later proposed.",
+    "matches": 1
+  },
+  {
+    "document": "Cloud_Frame_PRD_v0.2.docx",
+    "before": "real VMs and container apps, guided labs, open sandbox",
+    "after": "real VMs and approved-template container apps, guided labs, private sandbox",
+    "matches": 1
+  },
+  {
+    "document": "Cloud_Frame_PRD_v0.2.docx",
+    "before": "Select approved template or approved custom image; configure limits, port and environment; monitor status/logs; stop/delete.",
+    "after": "Select an approved template; optionally select a custom image only when the custom-workload gate passes. Configure limits, port and environment; monitor status/logs; stop/delete.",
+    "matches": 1
+  },
+  {
+    "document": "Cloud_Frame_PRD_v0.2.docx",
+    "before": "Working name; pillars approved in planning. Validate brand before launch.",
+    "after": "Working name and proposed pillars from the supplied baseline; founder approval status to be recorded. Validate brand before launch.",
+    "matches": 1
+  },
+  {
+    "document": "Cloud_Frame_Roadmap_v0.2.docx",
+    "before": "Up to 12 person-hours/day is a reported availability ceiling, not a required pace, fixed schedule, or forecast.",
+    "after": "The source mentions up to 12 person-hours/day, but contributor availability has not been reconfirmed; this is not planning capacity, a required pace or a forecast.",
+    "matches": 1
+  },
+  {
+    "document": "Cloud_Frame_Roadmap_v0.2.docx",
+    "before": "Exit criteria: Known hardware, data backup and owner wipe consent; lab isolation plan and go/no-go; benchmark plan. If CPU/virtualization unsupported or isolation infeasible, change design before untrusted workload.",
+    "after": "Exit criteria: M0-A records read-only inventory, data/backup status, network plan and pending decisions. M0-B follows separately authorized setup and produces measured virtualization, capacity and isolation evidence. Wipe consent is required only if a wipe is proposed; it is not required to finish discovery. Full M0 requires validation evidence or an explicitly approved alternative design; a benchmark plan alone does not pass M0.",
+    "matches": 1
+  },
+  {
+    "document": "Cloud_Frame_Roadmap_v0.2.docx",
+    "before": "M0-04 D07 Capacity benchmark",
+    "after": "M0-04 D07 Capacity benchmark (M0-B)",
+    "matches": 1
+  },
+  {
+    "document": "Cloud_Frame_Roadmap_v0.2.docx",
+    "before": "All are version 0.3, proposed",
+    "after": "All five, including CF-HBK implementation guidance, are version 0.3, proposed",
+    "matches": 1
+  },
+  {
+    "document": "Cloud_Frame_SRS_v0.2.docx",
+    "before": "429 quota/rate limit.",
+    "after": "409 quota exceeded, 422 invalid input, 429 rate limit and 503 eligible capacity unavailable.",
+    "matches": 1
+  },
+  {
+    "document": "Cloud_Frame_SRS_v0.2.docx",
+    "before": "Exact endpoints, status semantics and JSON schema are M1 implementation deliverables.",
+    "after": "The Handbook v0.3 defines proposed status semantics; executable OpenAPI paths and JSON schema are M1 deliverables.",
+    "matches": 1
+  },
+  {
+    "document": "Cloud_Frame_SRS_v0.2.docx",
+    "before": "unique request key per project/actor/action with hash",
+    "after": "unique request key scoped to actor/project/method/canonical route/target with canonical validated payload hash",
+    "matches": 1
+  },
+  {
+    "document": "Cloud_Frame_SRS_v0.2.docx",
+    "before": "Succeeded, failed or cancelled with evidence; retries bounded; never silently discard uncertain resources.",
+    "after": "Succeeded or failed only after reconciliation evidence; retries bounded. V1 has no user cancellation endpoint. Unknown side effects remain reconciling and reserved.",
+    "matches": 1
+  },
+  {
+    "document": "Cloud_Frame_SRS_v0.2.docx",
+    "before": "Shall atomically create operation, resource intent and reservation using caller/project/idempotency key plus request hash.",
+    "after": "Shall select an eligible node and atomically create operation, resource intent and project/node reservations using the CF-X09 idempotency scope and payload hash; apply CF-X07 admission invariants.",
+    "matches": 1
+  },
+  {
+    "document": "Cloud_Frame_SRS_v0.2.docx",
+    "before": "CF-D07-R01  [M0]",
+    "after": "CF-D07-R01  [M0-B]",
+    "matches": 1
+  },
+  {
+    "document": "Cloud_Frame_SRS_v0.2.docx",
+    "before": "CF-D08-R01  [M0]",
+    "after": "CF-D08-R01  [M0-B]",
+    "matches": 1
+  },
+  {
+    "document": "Cloud_Frame_SRS_v0.2.docx",
+    "before": "CF-D12-R01  [M0]  Shall validate ownership/backup and hardware before OS installation; record package/kernel baseline and configuration inventory.",
+    "after": "CF-D12-R01  [M0-A/M0-B]  Shall record ownership, backup evidence and hardware inventory in M0-A before OS changes; record the installed package/kernel baseline in authorized M0-B validation.",
+    "matches": 1
+  },
+  {
+    "document": "Cloud_Frame_SRS_v0.2.docx",
+    "before": "Mandatory tests pass with evidence; failures/untested items block related functionality or beta gate.",
+    "after": "Mandatory tests pass with evidence. A failure in required V1 functionality or a platform control blocks M5; only explicitly optional functionality may be disabled with catalogue/API enforcement (CF-X16).",
+    "matches": 1
+  }
+]

@@ -1,0 +1,12 @@
+import {config} from '../../packages/control-plane/config.js';
+import {database} from '../../packages/control-plane/database.js';
+import {ControlPlane} from '../../packages/control-plane/service.js';
+import {SimulatedAdapter} from '../../packages/adapters/simulated.js';
+import {Worker,startWorker} from '../worker/worker.js';
+import {server} from './server.js';
+const cfg=config();const db=database(cfg.url);await db.query('SELECT version FROM schema_migrations WHERE version=1');
+const stopWorker=startWorker(new Worker(db,new SimulatedAdapter(db)),()=>console.error('Worker database error; inspect local database health.'));
+const app=server(new ControlPlane(db),cfg);
+app.listen(cfg.port,'127.0.0.1',()=>console.log(`Cloud Frame simulation: http://127.0.0.1:${cfg.port}. No real VMs are provisioned.`));
+app.on('error',async()=>{await stopWorker();await db.end();process.exitCode=1;});
+for(const signal of ['SIGTERM','SIGINT'])process.once(signal,async()=>{app.close();await stopWorker();await db.end();});

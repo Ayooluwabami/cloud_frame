@@ -1,0 +1,14 @@
+node_modules/
+.local/
+.env
+.env.*
+!.env.example
+dist/
+coverage/
+.DS_Store
+*.log
+# Local hardware reports and private owner information are not source code.
+M0_Discovery/evidence/
+M0_Discovery/Discovery_Worksheet.md
+M0_Discovery/M0_Workboard.csv
+.gstack/
