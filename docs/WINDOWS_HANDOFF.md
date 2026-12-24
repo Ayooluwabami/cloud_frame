@@ -13,9 +13,11 @@ The owner wants authoritative source, project documentation and configuration de
 
 Independent local Git repository, API/schema/backlog, local PostgreSQL development instance, simulation adapter and console. Nothing provisions real guests. Tests demonstrate control-plane logic only. Mac-specific credentials and generated data are never copied to Windows.
 
-## First Windows work
+## Current Windows status and next work
 
-Confirm the desktop app can open a dedicated host-work folder. Inspect hardware/configuration read-only, preserve existing files, and record the actual Windows paths. Review owner data/backup needs, network/router and USB/backup options, and power/cooling condition. Then propose a small reversible guest test with explicit resource limits informed by free RAM. Do not change BIOS flags merely because the earlier CIM flags conflicted with the Task Manager evidence.
+The owner supplied a completed initial inspection summary on 24 December 2026: app running, `C:\CloudFrame-Host\Readiness.md` created, roughly 73 GB disk free, only 635–797 MB RAM available, active hypervisor but unconfirmed VM management, sleep enabled, and no verified independent backup. See the [readiness record](evidence/WINDOWS_READINESS_2026-12-24.md) for source limits and the proposed test.
+
+Next: verify backup/restore, identify memory-heavy applications and remeasure after owner-approved closures, confirm existing virtualization management read-only, and review test network paths. Propose any necessary temporary power changes with a restoration plan before requesting approval. The 1 vCPU / 1 GB RAM / 12 GB Debian guest and 3 GB free-host-memory condition remain provisional proposals. NAT is not proof of household isolation. No VM launch is approved yet.
 
 OS installation, Windows erasure, router changes, public exposure, purchase and remote administrative access have not been authorized. Hardware-dependent testing stays gated on the relevant setup decisions. Send concise evidence back to the Mac project; do not mark SRS gates passed from screenshots alone.
 

@@ -16,6 +16,10 @@ The original five v0.2 documents remain at the repository root. The reviewed [v0
 
 The [M0 discovery kit](../M0_Discovery/README.md) remains available. Hardware inventory and owner-specific worksheets are local-only and ignored by Git. Laptop A reported 8 GB RAM and 4 cores/8 threads; the later user photo showed Task Manager virtualization Enabled. This is an owner-supplied observation, not a successful guest test. Windows preservation/backup, physical checks and network validation remain pending.
 
+## Latest host handoff
+
+[Windows readiness report — 24 December 2026](evidence/WINDOWS_READINESS_2026-12-24.md). Initial inspection is reported complete; backup, available RAM, VM management and test isolation remain open. No guest launch is approved.
+
 ## Ownership
 
 PRD defines product outcomes; SRS defines mandatory behaviour; Architecture defines system boundaries; Roadmap defines gate sequencing; Handbook supplies illustrative contracts. ADR-002 records this development-only slice and its departures/deferrals. Function IDs are responsibilities, not staffed departments. Founder approval and independent assurance are not implied by authoring code or running tests.
