@@ -10,7 +10,7 @@ Date: 24 December 2026. Checkout: `/Users/DELL/Desktop/SE/cloud_frame`. Branch: 
 - TypeScript strict type checking via `npm run typecheck`.
 - OpenAPI structural/schema checks: 11 operations and 13 schemas.
 - All 13 integration/HTTP tests passed in the final checkout. Tests use a uniquely named temporary PostgreSQL schema and remove that schema after completion.
-- Static sign-in page returned HTTP 200 in the gstack browser; access-token field and Connect button were present in its accessibility snapshot.
+- Authenticated gstack browser walkthrough: connected with the generated token, created a project and simulated instance, observed running, stopped it, confirmed deletion and observed retained volume metadata. Browser console reported no errors. Desktop and 390 px mobile screenshots were visually inspected; mobile document width equalled viewport width (390 px), with no horizontal overflow.
 - Git ignores `.env`, `.local/`, raw hardware evidence and private discovery worksheets.
 
 ## Test coverage
@@ -31,7 +31,7 @@ Date: 24 December 2026. Checkout: `/Users/DELL/Desktop/SE/cloud_frame`. Branch: 
 
 ## Pending / limits
 
-The authenticated browser walkthrough was not executed: automatic approval review failed because its usage allowance was exhausted. This was not a judgement that the action was unsafe. Visual, keyboard and responsive review beyond the initial sign-in accessibility snapshot remain pending.
+The initial authenticated browser action was temporarily blocked by an approval-review usage limit. After review resumed accepting actions, the walkthrough completed. A full keyboard/screen-reader accessibility audit remains pending. Browser checks cover this small development console only.
 
 The GitHub Actions workflow is authored but has not run remotely; no remote repository or push exists. No real VM, Dell host command, network-isolation test, filesystem-retention test, workload benchmark, backup/restore test or production IAM acceptance has occurred. Simulator records are not real VM evidence. M0/M1/M2/M5 gates remain open.
 

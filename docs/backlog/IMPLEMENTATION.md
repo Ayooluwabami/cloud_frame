@@ -19,7 +19,7 @@
 | CF-D05-R01/R02/R03; CF-X07/X08/X09 | API schema/ownership, reservations, duplicate/concurrent requests, retries and stale-worker tests | Real agent failures, privilege separation, production IAM, broader performance/operational review |
 | CF-D07-R02; CF-X10 | Simulated lifecycle and retained-volume metadata | Real guest boot/access, storage contents, networking and deletion recovery |
 | CF-D10-R01/R02 | Transactional initial migration, foreign keys, active-operation uniqueness | Upgrade/migration checksums, runtime DB role, production backup/restore |
-| CF-D04-R02/R03; CF-D06-R01 | Console progress/errors/retention notice and OpenAPI; sign-in page loaded, authenticated browser walkthrough pending | Complete accessible product UX, independent quickstart and complete contract suite |
+| CF-D04-R02/R03; CF-D06-R01 | Console progress/errors/retention notice and OpenAPI; authenticated create/stop/delete browser walkthrough and desktop/mobile layout checks | Complete accessible product UX, independent quickstart and complete contract suite |
 | CF-D16-R01; CF-X13 | Two local identities, ownership and revocation tests | Invitations, full sessions/RBAC, privileged recovery/MFA, guest-path revocation |
 | CF-X11/X12/X14/X15 | Design/backlog only | Meter ledger, data policy, image/build boundary and actual recovery tests |
 
