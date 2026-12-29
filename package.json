@@ -24,7 +24,9 @@
     "host:probe": "node --import tsx scripts/boot-probe.ts",
     "host:offline-status": "node --import tsx scripts/offline-status.ts",
     "host": "node --import tsx scripts/host.ts",
-    "pairing": "node --import tsx scripts/pairing.ts"
+    "pairing": "node --import tsx scripts/pairing.ts",
+    "service": "node --import tsx apps/services/main.ts",
+    "dev:services": "node --import tsx apps/services/main.ts all"
   },
   "dependencies": {
     "ajv": "8.20.0",

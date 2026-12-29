@@ -55,6 +55,11 @@ stub() {
   for patch in [{},{'ROOT':'/dev/sdb1'},{'readonly':'n'},{'ROOTFLAGS':''},{'fastboot':'n'}]:
    r=subprocess.run(['/bin/sh','-c',p],cwd=self.root,env={**env,**patch},capture_output=True,timeout=3)
    self.assertEqual(r.returncode,86 if patch else 0,r.stderr)
+  uuid='UUID=12345678-abcd-abcd-abcd-123456789abc'
+  for device in ['/dev/sda1','/dev/sdb1','']:
+   stub='blkid(){ echo "' + device + '"; }' + chr(10)
+   r=subprocess.run(['/bin/sh','-c',stub+p],cwd=self.root,env={**env,'ROOT':uuid},capture_output=True,timeout=3)
+   self.assertEqual(r.returncode,0 if device=='/dev/sda1' else 86,r.stderr)
   (self.root/'sda'/'ro').write_text('0\n')
   self.assertEqual(subprocess.run(['/bin/sh','-c',p],cwd=self.root,env=env,capture_output=True,timeout=3).returncode,86)
  def test_tree(self):
@@ -68,8 +73,13 @@ stub() {
   for name in ['boot/vmlinuz-6.12.117+deb13-amd64','boot/initrd.img-6.12.117+deb13-amd64','usr/lib/systemd/systemd','usr/lib/systemd/systemd-shutdown','boot/grub/grub.cfg','etc/fstab']:
    p=self.root/name;p.parent.mkdir(exist_ok=True,parents=True);p.write_text('# fixture')
   cfg=self.root/'boot/grub/grub.cfg'
-  cfg.write_text('linux /boot/vmlinuz-6.12.117+deb13-amd64 root=/dev/sda1 ro rootfstype=ext4 rootflags=noload fsck.mode=skip noresume console=ttyS0,115200n8 panic=0\ninitrd /boot/initrd.img-6.12.117+deb13-amd64')
+  cfg.write_text('serial --unit=0 --speed=115200 --word=8 --parity=no --stop=1\nterminal_input serial\nterminal_output serial\nlinux /boot/vmlinuz-6.12.117+deb13-amd64 root=/dev/sda1 ro rootfstype=ext4 rootflags=noload fsck.mode=skip noresume console=ttyS0,115200n8 panic=0\ninitrd /boot/initrd.img-6.12.117+deb13-amd64')
   check['check_root'](self.root,files)
+  good=cfg.read_text()
+  for bad in [good+'\nlinux /unpaired',good.replace('terminal_input serial','terminal_input console'),good.replace(' ro ',' ro ro '),good.replace('root=/dev/sda1','root=UUID='+'-'*36)]:
+   cfg.write_text(bad)
+   with self.assertRaises(ValueError):check['check_root'](self.root,files)
+  cfg.write_text(good)
   (self.root/'etc/fstab').write_text('UUID=x / ext4 rw 0 1')
   with self.assertRaises(ValueError):check['check_root'](self.root,files)
   (self.root/'etc/fstab').write_text('')

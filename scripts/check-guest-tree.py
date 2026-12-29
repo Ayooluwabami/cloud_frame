@@ -38,17 +38,21 @@ def check_root(root,files):
                  'usr/lib/systemd/systemd','usr/lib/systemd/systemd-shutdown']:
         if not regular(root,name).stat().st_size:raise ValueError('Empty '+name)
     cfg=regular(root,'boot/grub/grub.cfg').read_text()
-    entries=[s.split() for s in cfg.splitlines() if s.split() and s.split()[0] in ('linux','linuxefi','linux16')]
+    lines=[s.split() for s in cfg.splitlines() if s.strip() and not s.strip().startswith('#')]
+    for expected in ['serial --unit=0 --speed=115200 --word=8 --parity=no --stop=1','terminal_input serial','terminal_output serial']:
+        if expected.split() not in lines:raise ValueError('Missing serial configuration')
+    entries=[s for s in lines if s[0] in ('linux','linuxefi','linux16','initrd','initrd16','initrdefi')]
     if not entries:raise ValueError('No kernel entry')
-    for entry in entries:
+    if len(entries)%2:raise ValueError('Unpaired kernel or initrd')
+    for i in range(0,len(entries),2):
+        entry=entries[i]
+        if entries[i+1]!=['initrd','/boot/initrd.img-6.12.117+deb13-amd64']:raise ValueError('Unexpected initrd')
         required={'ro','rootfstype=ext4','rootflags=noload','fsck.mode=skip','noresume','console=ttyS0,115200n8','panic=0'}
         roots=[x for x in entry if x.startswith('root=')]
         if (entry[0]!='linux' or len(entry)<3 or entry[1]!='/boot/vmlinuz-6.12.117+deb13-amd64'
-            or len(roots)!=1 or not re.fullmatch(r'root=(/dev/sda1|UUID=[0-9a-fA-F-]{36})',roots[0])
-            or not required<=set(entry) or any(x not in required|set(roots) for x in entry[2:])):
+            or len(roots)!=1 or not re.fullmatch(r'root=(/dev/sda1|UUID=[0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12})',roots[0])
+            or len(entry)!=3+len(required) or not required<=set(entry) or any(x not in required|set(roots) for x in entry[2:])):
             raise ValueError('Unsafe boot options')
-    if not any(line.split()==['initrd','/boot/initrd.img-6.12.117+deb13-amd64'] for line in cfg.splitlines()):
-        raise ValueError('Unexpected initrd')
     for line in regular(root,'etc/fstab').read_text().splitlines():
         fields=line.split('#')[0].split()
         if fields and (len(fields)<4 or fields[2]!='tmpfs' or fields[1] not in ('/tmp','/var/tmp')):
@@ -59,7 +63,8 @@ if __name__=='__main__':
     parser.add_argument('pin')
     parser.add_argument('--root',type=Path)
     args=parser.parse_args()
-    files=check_kit(Path('.local/debian-build-kit'),args.pin)
+    legacy=args.pin=='a239968981d1e345c682e2db378f341ec792c4f4a5e80022a789ef496e996806'
+    files=check_kit(Path('.local/debian-build-kit' if legacy else '.local/debian-build-kit-v2'),args.pin)
     if args.root:
         if args.root.is_symlink() or os.path.ismount(args.root):raise ValueError('Use an unmounted export')
         check_root(args.root,files)

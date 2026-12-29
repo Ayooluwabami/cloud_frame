@@ -3,7 +3,7 @@ import gzip,hashlib,json,os,runpy,shutil,sys,tempfile
 from pathlib import Path
 lib=runpy.run_path(str(Path(__file__).with_name('validate-guest.py')))
 SOURCE=Path('infra/guest')
-OUTPUT=Path('.local/debian-build-kit')
+OUTPUT=Path('.local/debian-build-kit-v2')
 def digest(p):
     with p.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
 

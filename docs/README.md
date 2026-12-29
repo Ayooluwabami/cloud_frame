@@ -43,3 +43,5 @@ PRD defines product outcomes; SRS defines mandatory behaviour; Architecture defi
 [QEMU software emulation and offline provider review](design/QEMU_PREVIEW.md)
 
 [Portable media preparation and supervised boot](design/SUPERVISED_BOOT.md)
+
+- [Local service boundaries and department ownership](design/SERVICES.md)
