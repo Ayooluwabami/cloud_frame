@@ -31,4 +31,10 @@ erDiagram
 
 The runtime DB user is the local bootstrap owner, not a production least-privilege role. Audit rows are not tamper-proof and backups are not configured. Test execution creates a uniquely named `cf_test_*` schema, applies migration and fixtures, and drops only that schema afterward. It never truncates the development schema.
 
-Migration policy: append future forward migrations; do not edit an applied schema silently. Before production migration tooling is accepted, add checksum/drift checks, migration/runtime role separation, upgrade fixtures, backup/restore evidence and a compatibility matrix. Application rollback must not automatically run destructive down-migrations. An unknown allocation after recovery remains reserved until reconciled.
+Migration policy: append future forward migrations; do not edit an applied schema silently. Before production migration tooling is accepted, add live schema comparison, migration/runtime role separation, multi-version upgrade fixtures, backup/restore evidence and a compatibility matrix. Application rollback must not automatically run destructive down-migrations. An unknown allocation after recovery remains reserved until reconciled.
+
+## Local upgrade compatibility
+
+Run `npm run db:migrate` before starting the new build. Fresh installations apply the registered SQL in order. A legacy database with only version 1 and no checksum column adopts the pinned original checksum once, trusting the previous version marker. This cannot establish which SQL actually ran in the past. Later runs require an unbroken history matching the registered checksums. Manual changes to live tables are outside this check.
+
+Append each new numbered SQL file and its SHA-256 digest to the list in `packages/control-plane/database.ts`. Use LF endings and keep applied files immutable. Keep changes additive until older consumers have been retired. A checksum mismatch, gap or newer database version stops migration. Verify the checkout and restore the matching release before retrying. Never edit the history to force a match.

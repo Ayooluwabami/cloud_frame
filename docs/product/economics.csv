@@ -1,0 +1,6 @@
+Scenario,Paid seats per month,Price NGN,VAT fraction,Variable cost per seat NGN,Fixed costs NGN,Domestic fee NGN,Contribution per seat NGN,Break-even seats,Monthly result NGN
+Illustrative,600,2000,0.075,700,600000,"=MIN(2000,C2*0.015+IF(C2<2500,0,100))",=C2/(1+D2)-G2-E2,"=IF(H2>0,ROUNDUP(F2/H2,0),""None"")","=ROUND(B2*H2-F2,2)"
+Lower enrolment,400,2000,0.075,700,600000,"=MIN(2000,C3*0.015+IF(C3<2500,0,100))",=C3/(1+D3)-G3-E3,"=IF(H3>0,ROUNDUP(F3/H3,0),""None"")","=ROUND(B3*H3-F3,2)"
+Higher variable cost,600,2000,0.075,1000,600000,"=MIN(2000,C4*0.015+IF(C4<2500,0,100))",=C4/(1+D4)-G4-E4,"=IF(H4>0,ROUNDUP(F4/H4,0),""None"")","=ROUND(B4*H4-F4,2)"
+Lower price,600,1000,0.075,700,600000,"=MIN(2000,C5*0.015+IF(C5<2500,0,100))",=C5/(1+D5)-G5-E5,"=IF(H5>0,ROUNDUP(F5/H5,0),""None"")","=ROUND(B5*H5-F5,2)"
+Fixed fee threshold,600,2500,0.075,700,600000,"=MIN(2000,C6*0.015+IF(C6<2500,0,100))",=C6/(1+D6)-G6-E6,"=IF(H6>0,ROUNDUP(F6/H6,0),""None"")","=ROUND(B6*H6-F6,2)"

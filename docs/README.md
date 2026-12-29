@@ -23,3 +23,23 @@ The [M0 discovery kit](../M0_Discovery/README.md) remains available. Hardware in
 ## Ownership
 
 PRD defines product outcomes; SRS defines mandatory behaviour; Architecture defines system boundaries; Roadmap defines gate sequencing; Handbook supplies illustrative contracts. ADR-002 records this development-only slice and its departures/deferrals. Function IDs are responsibilities, not staffed departments. Founder approval and independent assurance are not implied by authoring code or running tests.
+
+- [Windows Time after standby](WINDOWS_TIME.md) covers recovery checks and how to distinguish a scheduled poll from a wake-triggered sync.
+
+## Product discovery
+
+[Nigeria market review and pilot questions](product/NIGERIA.md)
+
+- [Worldwide business model and validation criteria](product/BUSINESS_MODEL.md)
+- [Discovery protocol](product/DISCOVERY.md) and [three-market worksheet](product/discovery.csv)
+- [Nigeria scenario calculator](product/economics.csv)
+
+- [Offline infrastructure readiness and future trial gates](OFFLINE_PAIRING.md)
+
+[Standard-user host exchange](design/USER_LEVEL_TRANSPORT.md)
+
+[Dell reduced-memory feasibility and simulation](design/DELL_VM_FEASIBILITY.md)
+
+[QEMU software emulation and offline provider review](design/QEMU_PREVIEW.md)
+
+[Portable media preparation and supervised boot](design/SUPERVISED_BOOT.md)

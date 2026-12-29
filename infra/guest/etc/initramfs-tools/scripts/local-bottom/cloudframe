@@ -1,0 +1,42 @@
+#!/bin/sh
+case "${1:-}" in prereqs) exit 0;; esac
+hold() {
+    echo "CLOUD_FRAME_HOLD $1" >&2
+    while :; do sleep 60; done
+}
+bb() { /usr/lib/cloudframe/busybox "$@"; }
+# Match the filesystem type and per-mount flags, not a substring in a path.
+check_mount() {
+    bb awk -v target="$1" -v kind="$2" -v flag="$3" -v device="$4" '
+        $5==target {
+            seen++
+            for(i=7;i<=NF;i++) if($i=="-") {
+                if($(i+1)==kind && ($6 ~ ("(^|,)" flag "(,|$)")) &&
+                  (device=="*" || $(i+2)==device)) ok++
+                break
+            }
+        }
+        END {exit !(seen==1 && ok==1)}
+    ' /proc/self/mountinfo
+}
+[ "${rootmnt:-}" = /root ] || hold unexpected-root
+check_mount /root ext4 ro /dev/sda1 || hold lower-invalid
+check_mount /run tmpfs rw '*' || hold run-invalid
+base=/run/cloudframe
+bb mkdir -m 0700 "$base" || hold stale-state
+bb mkdir "$base/lower" "$base/ram" || hold directories
+/usr/lib/cloudframe/mount -n -o move /root "$base/lower" || hold move-lower
+check_mount "$base/lower" ext4 ro /dev/sda1 || hold lower-moved
+/usr/lib/cloudframe/mount -n -t tmpfs -o size=64m,mode=0700,nodev,nosuid tmpfs "$base/ram" || hold tmpfs
+check_mount "$base/ram" tmpfs rw '*' || hold upper-invalid
+bb mkdir "$base/ram/upper" "$base/ram/work" || hold upper-directories
+opts="lowerdir=$base/lower,upperdir=$base/ram/upper,workdir=$base/ram/work"
+/usr/lib/cloudframe/mount -n -t overlay -o "$opts" overlay /root || hold overlay
+check_mount /root overlay rw overlay || hold merged-invalid
+# Only the temporary upper layer may receive this marker.
+probe=.cloudframe-write-probe
+[ ! -e "/root/$probe" ] && [ ! -L "/root/$probe" ] || hold existing-marker
+bb touch "/root/$probe" || hold probe-create
+[ -f "$base/ram/upper/$probe" ] && [ ! -e "$base/lower/$probe" ] || hold probe-placement
+bb rm "/root/$probe" || hold probe-remove
+echo 'CLOUD_FRAME_OVERLAY_READY'

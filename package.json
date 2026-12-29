@@ -12,12 +12,19 @@
     "db:stop": "node scripts/local-db.mjs stop",
     "db:migrate": "node --import tsx scripts/migrate.ts",
     "dev": "node --import tsx apps/api/main.ts",
+    "status": "node --import tsx scripts/status.ts",
     "worker": "node --import tsx apps/worker/main.ts",
     "typecheck": "tsc --noEmit",
     "test": "node --import tsx --test --test-concurrency=1 tests/*.test.ts",
     "check": "npm run typecheck && npm run contract:check && npm test",
-    "contract:check": "node --import tsx scripts/check-contract.ts",
-    "contract:generate": "node --import tsx scripts/generate-contract.ts"
+    "contract:check": "node --import tsx scripts/check-contract.ts && node scripts/export-api.mjs --check",
+    "contract:generate": "node --import tsx scripts/generate-contract.ts && node scripts/export-api.mjs",
+    "host:import-preview": "node --import tsx scripts/import-preview.ts",
+    "host:memory": "node --import tsx scripts/memory-survey.ts",
+    "host:probe": "node --import tsx scripts/boot-probe.ts",
+    "host:offline-status": "node --import tsx scripts/offline-status.ts",
+    "host": "node --import tsx scripts/host.ts",
+    "pairing": "node --import tsx scripts/pairing.ts"
   },
   "dependencies": {
     "ajv": "8.20.0",
@@ -28,6 +35,7 @@
     "@types/node": "22.20.8",
     "@types/pg": "8.23.1",
     "tsx": "4.23.16",
-    "typescript": "5.9.3"
+    "typescript": "5.9.3",
+    "yaml": "2.9.1"
   }
 }

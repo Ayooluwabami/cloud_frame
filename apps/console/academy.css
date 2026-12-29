@@ -1,0 +1,36 @@
+#learning-summary{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;scroll-margin-top:75px}
+#learning-summary h2,#learning-summary p{margin:0}
+#learning-progress{width:min(100%,320px);height:15px;accent-color:var(--blue)}
+#learning-notice:not(:empty){padding:12px 16px;background:#e6f6f2;color:#15594e;border-radius:8px}
+#learning-notice.error:not(:empty){background:#fff1df;color:#803905}
+#courses,.lab-state{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,248px),1fr));gap:16px}
+#courses .glyph{width:36px;height:36px;padding:7px;background:var(--wash);color:var(--tone);border-radius:9px}
+#courses h3{font-size:18px;margin:16px 0}
+.lesson{display:grid;gap:8px;padding:16px 0;border-top:1px solid var(--line);justify-items:start}
+.lesson:last-child{padding-bottom:0}
+.passed{color:#126959}
+.lab-clock,.current-lab{color:var(--blue)}
+.lab-state{grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));background:#f4f6fc;padding:16px;border-radius:10px}
+.lab-state dt{font-size:12px;color:var(--muted)}
+.lab-state dd{font-size:16px;font-weight:600;margin:4px 0 0}
+.lab-controls{display:flex;flex-wrap:wrap;gap:10px;padding-top:18px;margin-top:22px;border-top:1px solid var(--line)}
+#practice .actions button{font-size:13px}
+#path-panel select{width:auto;margin:0}
+#path-panel p,.review-row p{margin:5px 0}
+.path-steps,#badges{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;padding:0}
+.path-steps li,#badges>div{display:grid;justify-items:start;align-content:start;gap:6px;padding:15px;background:#f5f7fc;border-radius:9px}
+#badges .earned{background:#e4f7f0;color:#12574b}
+#badges .locked{color:#58647b}
+#credentials{margin-top:18px}
+.credential{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 0;border-top:1px solid var(--line)}
+.credential button{margin-left:auto}
+#assessment-panel{scroll-margin-top:75px}
+#assessment-panel fieldset,.review-row{border:none;border-top:1px solid var(--line);padding:15px 0;margin:14px 0;min-width:0}
+#assessment-panel legend{font-weight:600;padding:0 10px 0 0}
+#assessment-panel label{display:flex;gap:10px;align-items:center;font-weight:400;padding:8px;cursor:pointer}
+#assessment-panel label:hover{background:var(--soft)}
+#assessment-panel input{min-height:0;accent-color:var(--blue);margin:0}
+#assessment-panel button{margin-right:10px}
+#verify-form{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+#certificate-id{flex:1 1 340px;min-width:0}
+#verification{overflow-wrap:anywhere}

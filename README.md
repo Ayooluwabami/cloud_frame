@@ -176,3 +176,12 @@ Open [Monitoring](http://127.0.0.1:4310/#/monitoring) as the operator. Physical 
 ## Offline pairing rehearsal
 
 Use the [SSH, certificate and two-device clock checklist](apps/host-agent/preflight/README.md). Run `npm run pairing -- check HOST_UUID` to review local evidence. This report cannot authorize a connection or enable physical scheduling.
+
+## Reviewing infrastructure and project impact
+
+- In **Monitoring**, select **Review readiness** beside a physical host. Inspect the offline Windows Time history, pairing checks and lifecycle events. Download JSON to keep a sanitized snapshot. Expired evidence needs a fresh check. No access or pairing changes occur.
+- In **Usage & quotas**, project owners can choose **Preview cleanup** to compare current reservations with a hypothetical compute stop. Review unsettled operations in Activity. Disks, stored data and other project configuration remain in the estimate. No resource is stopped or deleted.
+
+## Market direction
+
+Worldwide, starting with the UK, Nigeria and the US. See the [business model](docs/product/BUSINESS_MODEL.md) and [Nigerian market study](docs/product/NIGERIA.md). The commercial proposals do not change simulation mode.

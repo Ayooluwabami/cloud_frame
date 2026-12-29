@@ -1,0 +1,14 @@
+#!/bin/sh
+case "${1:-}" in prereqs) exit 0;; esac
+# Debian sources ORDER without checking individual script exit codes.
+# Never return control to the mount sequence on a failed check.
+hold() {
+    echo "CLOUD_FRAME_HOLD $1" >&2
+    while :; do sleep 60; done
+}
+[ "${rootmnt:-}" = /root ] && [ "${ROOT:-}" = /dev/sda1 ] || hold root-device
+[ "${readonly:-}" = y ] && [ "${ROOTFLAGS:-}" = '-o noload' ] || hold root-options
+[ "${fastboot:-}" = y ] && [ "${ROOTFSTYPE:-}" = ext4 ] || hold filesystem
+for dev in sda sda1; do
+    read -r flag < "/sys/class/block/$dev/ro" && [ "$flag" = 1 ] || hold disk-writable
+done

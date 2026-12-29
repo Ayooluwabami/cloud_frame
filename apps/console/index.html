@@ -1,12 +1,209 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cloud Frame · Development console</title><link rel="stylesheet" href="/styles.css"><script src="/app.js" defer></script></head>
-<body><header><a href="/" class="brand">Cloud Frame<span>Development console</span></a><span class="mode">LOCAL SIMULATION</span></header>
-<main><section class="intro"><p class="eyebrow">ENGINEERING FOUNDATION / 01</p><h1>A small beginning.<br>A working control plane.</h1><p>Exercise project and instance lifecycles on your Mac. Instances here are simulated database records, not running virtual machines.</p></section>
-<section id="connect-panel" class="panel"><h2>Connect locally</h2><p>Copy <code>DEV_OPERATOR_TOKEN</code> from your local <code>.env</code> file. Your token stays in this tab’s memory.</p><form id="connect-form"><label for="token">Development access token</label><div class="inline"><input id="token" type="password" required autocomplete="off" spellcheck="false"><button>Connect</button></div></form></section>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cloud Frame · Development console</title><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/dashboard.css"><script src="/app.js" defer></script><script src="/readiness.js" defer></script><script src="/dashboard.js" defer></script><link rel="stylesheet" href="/academy.css"><script src="/learning.js" defer></script><script src="/academy.js" defer></script></head>
+<body>
+<main>
+<section id="connect-panel">
+ <div class="signin"><div class="brand"><i class="mark"></i>Cloud Frame</div>
+ <div class="signin-form"><span class="mode">Local simulation</span>
+ <h1>Sign in to your console</h1>
+ <p>Manage projects and simulated cloud resources on this Mac.</p>
+ <form id="connect-form"><label for="token">Access key</label><input id="token" placeholder="Enter your access key" type="password" required autocomplete="off" spellcheck="false"><button>Sign in <span aria-hidden="true">→</span></button></form>
+ <p class="muted">Local operator? Use <code>DEV_OPERATOR_TOKEN</code> from your <code>.env</code> file.</p></div>
+ <small>Cloud Frame · Development console</small></div>
+ <div id="art" aria-hidden="true"></div>
+</section>
 <p id="message" role="status" aria-live="polite"></p>
-<div id="workspace" hidden><section class="panel"><div class="heading"><h2>Your projects</h2><button id="disconnect" class="secondary">Disconnect</button></div><form id="project-form" class="inline"><label for="project-name">New project</label><input id="project-name" placeholder="My first project" maxlength="64" required><button>Create project</button></form><label for="project-select">Active project</label><select id="project-select" aria-label="Active project"></select><p id="quota" class="muted"></p></section>
-<section class="panel"><h2>Request a simulated instance</h2><p>Fixture: 1 vCPU · 512 MiB RAM · 2 GiB persistent disk. These values do not represent the Dell’s capacity.</p><form id="instance-form" class="inline"><label for="instance-name">Instance name</label><input id="instance-name" placeholder="first-instance" maxlength="64" required><button>Request instance</button></form></section>
-<section class="panel"><div class="heading"><h2>Instances</h2><button id="refresh" class="secondary">Refresh</button></div><p id="empty">No instances yet. Request one above.</p><div id="instances" class="instances"></div></section>
+<div id="workspace" hidden>
+<aside id="rail"><a href="#/overview" class="brand"><i class="mark"></i>Cloud Frame</a>
+<nav id="navigation" aria-label="Cloud services"></nav>
+<div class="rail-end"><a href="#/account" id="profile-link"><span id="avatar"></span><span id="profile-label"></span></a><button id="exit" class="secondary">Sign out</button></div>
+</aside>
+<div id="stage">
+<div class="topbar"><button class="secondary" id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="rail">☰</button>
+<span id="project-icon"></span><select id="project-select" aria-label="Active project"></select>
+<span class="mode">Local simulation</span></div>
+<div class="content">
+<div class="page-heading"><h1 id="page-title" tabindex="-1">Overview</h1><a class="primary" id="quick-create" href="#/instances">+ New instance</a></div>
+<section id="overview" class="page">
+ <a href="#/backups" id="backup-warning" hidden></a><div id="summary-meters"></div>
+ <div class="overview-grid">
+ <section class="panel trend"><div class="heading"><h2>Reservation history</h2><select id="chart-field" aria-label="Resource to chart"><option value="0">CPU</option><option value="1">Memory</option><option value="2" selected>Storage</option></select></div>
+ <p class="muted" id="chart-caption"></p><div id="plot"></div>
+ <a href="#/usage">View quotas and samples →</a></section>
+ <section class="panel"><h2>Resources</h2><div id="inventory"></div></section>
+ </div>
+ <section class="panel"><div class="heading"><h2>Recent activity</h2><a href="#/activity" id="view-activity">View all →</a></div><div id="feed"></div></section>
+</section>
+<div id="empty-project" class="panel" hidden><h2>Select a project to begin</h2><p>Create a project or refresh your memberships to see resources.</p><a href="#/projects">Manage projects →</a></div>
+<div id="service-pages">
+<section id="academy">
+ <div id="learning-summary" class="panel">
+  <div><h2>Your learning progress</h2><p id="learning-count"></p></div>
+  <progress aria-label="Completed labs" id="learning-progress" max="12" value="0"></progress>
+ </div>
+ <p role="status" id="learning-notice"></p>
+ <div id="assessment-panel" class="panel" hidden></div>
+ <div id="path-panel" class="panel"></div>
+ <div id="practice" class="panel" hidden></div>
+ <div class="heading"><h2>Courses</h2><button id="sync-academy" class="secondary">Refresh progress</button></div>
+ <p class="muted">Practice in a private 30-minute simulation. Your project resources and quotas stay separate. Completed labs are saved to your account.</p>
+ <div id="courses"></div>
+ <section class="panel" id="verify-panel">
+  <h2>Verify a certificate</h2>
+  <p class="muted">Compare the name, course and date on your certificate with the record in this local Academy.</p>
+  <form id="verify-form"><label for="certificate-id">Certificate ID</label><input id="certificate-id" required maxlength="36" placeholder="Paste the full ID"><button>Verify certificate</button></form>
+  <p id="verification" role="status"></p>
+ </section>
+ <section id="awards" class="panel"><h2>Achievements &amp; certificates</h2><div id="badges"></div><div id="credentials"></div></section>
+</section>
+
+<section class="panel"><div class="heading"><h2 id="identity"></h2><button id="signout" class="secondary">Sign out</button></div>
+<details id="accounts" hidden><summary>Manage local accounts</summary>
+<form id="account-form" class="inline"><label for="username">Username</label>
+<input id="username" required pattern="[a-z][a-z0-9_\-]{2,31}" title="3–32 lowercase letters, digits, underscores or hyphens. Start with a letter.">
+<button>Create account</button></form>
+<div id="issued" hidden><p>Save this access key now. It cannot be retrieved later.</p><code id="new-key"></code> <button id="dismiss" class="secondary">Hide key</button></div>
+<ul id="account-list"></ul></details></section>
+<section id="monitor" class="panel" hidden aria-labelledby="monitor-title">
+ <div class="heading"><h2 id="monitor-title">Worker status</h2><small id="updated"></small></div>
+ <p class="muted">Simulation · Capacity remaining after reservations</p>
+ <dl id="metrics"></dl>
+ <div id="alerts" role="status"></div>
+ <div id="queue-review"></div>
+ <hr><h2>Placement and maintenance</h2><div id="simulation-pool"></div><h2>Physical hosts</h2>
+ <p class="muted">Observation only · No workloads permitted</p>
+ <div id="host-list"></div>
+</section>
+<section class="panel"><div class="heading"><h2>Your projects</h2><button id="reload-projects" class="secondary">Refresh projects</button></div><form id="project-form" class="inline"><label for="project-name">New project</label><input id="project-name" placeholder="My first project" maxlength="64" required><button>Create project</button></form><p id="quota" class="muted"></p></section>
+<section class="panel" id="sharing" hidden><h2>Project members</h2>
+<p>Editors can manage instances. Viewers can read project activity and resources. Only the owner can change membership.</p>
+<form id="share-form" class="inline"><label for="member-name">Existing username</label><input id="member-name" required maxlength="32">
+<label for="role">Role</label><select id="role"><option value="viewer">Viewer</option><option value="editor">Editor</option></select><button>Save member</button></form>
+<ul id="member-list"></ul></section>
+<section class="panel" id="usage" hidden>
+<h2>Resource usage</h2>
+<p class="muted">Project reservations against quota · Retained disks count toward storage. These figures do not measure physical usage or charges.</p>
+<div id="meters"></div>
+<p id="room" class="muted"></p>
+<div id="cleanup-tools" hidden>
+ <div class="heading"><h3>Project cleanup</h3><button type="button" id="preview-cleanup" class="secondary">Preview cleanup</button></div>
+ <p class="muted">See what stopping compute would release. A preview leaves every resource unchanged.</p>
+ <div id="cleanup-body" aria-live="polite"></div>
+</div>
+<details id="limits" hidden><summary>Edit project quotas</summary>
+<form id="limit-form">
+<div class="limits-grid">
+<label>vCPUs<input type="number" min="1" step="1" required id="cpuLimit"></label>
+<label>Memory (MiB)<input type="number" min="1" step="1" required id="memoryLimitMiB"></label>
+<label>Disk (MiB)<input type="number" min="1" step="1" required id="diskLimitMiB"></label>
+</div>
+<button>Save quotas</button> <button type="button" class="secondary" id="cancel-limits">Cancel</button>
+<p id="limit-result" role="status"></p></form></details>
+<details><summary>Recent reservations and quota changes</summary><ol id="samples"></ol></details>
+</section>
+<section class="panel" id="backup-center">
+<div class="heading"><h2>Recovery points</h2><a href="#/data">Manage data stores →</a></div>
+<p class="muted">Local copies share the source database. Each store keeps its latest seven copies. A schedule is overdue one minute after its due time.</p>
+<div id="coverage" role="status"></div>
+<div id="backup-rows"></div>
+</section>
+<section id="data-panel" class="panel" hidden>
+<h2>Databases &amp; object storage</h2>
+<p class="muted">Local simulation · Each store reserves 8 MiB and holds up to 64 entries. A running key-value database also reserves 1 vCPU and 256 MiB. All project members can read entries.</p>
+<form id="store-create" class="inline"><label for="store-kind">Type</label><select id="store-kind"><option value="database">Database</option><option value="bucket">Object bucket</option></select><label for="store-name">Name</label><input id="store-name" maxlength="64" required><button>Create store</button></form>
+<p id="no-stores">No stores yet.</p>
+<div id="store-work" hidden>
+<label for="store-select">Selected store</label><select id="store-select"></select>
+<div class="actions" id="store-actions"></div>
+<form id="entry-form"><div class="limits-grid"><label>Key<input id="entry-key" required maxlength="96" placeholder="example"></label>
+<label id="record-label">Text value<input id="entry-value" maxlength="6000"></label>
+<label id="file-label">File (up to 4 KiB)<input id="entry-file" type="file"></label></div><button>Save entry</button></form>
+<div id="entries-data"></div>
+<h3>Backups</h3>
+<p class="muted">The worker keeps the latest seven copies in this local database. Restore creates a separate store. Restored databases start stopped.</p>
+<p id="next-backup"></p>
+<form id="backup-form" class="inline"><label for="frequency">Schedule</label><select id="frequency"><option value="off">Off</option><option value="hourly">Hourly</option><option value="daily">Daily</option></select><button>Save schedule</button><button type="button" class="secondary" id="backup-now">Back up now</button></form>
+<div id="copies"></div>
+</div><p id="data-note" role="status"></p>
+</section>
+<section id="vault" class="panel" hidden>
+<h2>Project secrets</h2><p class="muted">Owner only · Encrypted on this Mac. Store sample values only. Application environment fields remain separate.</p>
+<form id="secret-form" class="inline" autocomplete="off"><label for="secret-name">Name</label><input id="secret-name" required pattern="[A-Z_][A-Z0-9_]{0,63}" placeholder="API_KEY">
+<label for="secret-value">Value</label><input type="password" id="secret-value" required maxlength="6000" autocomplete="off"><button id="save-secret">Create secret</button><button type="button" class="secondary" id="cancel-secret">Clear</button></form>
+<div id="secret-list"></div><div id="reveal-panel" hidden><code id="revealed"></code> <button id="mask" class="secondary">Hide</button></div><p id="vault-note" role="status"></p>
+</section>
+<section class="panel" id="applications" hidden>
+<h2>Applications &amp; containers</h2>
+<p class="muted">Each running simulation reserves 1 vCPU and 256 MiB. Images and logs are simulated. No code runs or ports open.</p>
+<div id="app-list"></div>
+<details id="deploy-panel"><summary id="deploy-heading">Deploy an application</summary>
+<form id="deploy-form">
+<div class="limits-grid"><label>Application name<input id="app-name" required maxlength="64" placeholder="demo-web"></label>
+<label>Container image<select id="app-image" required></select></label></div>
+<label for="app-env">Environment variables</label>
+<p class="muted" id="env-help">One NAME=value per line. Each deployment replaces all variables. Values are stored in plain text locally. Use sample data only.</p>
+<textarea rows="4" id="app-env" aria-describedby="env-help" placeholder="REGION=local&#10;LOG_LEVEL=info" autocomplete="off" spellcheck="false"></textarea>
+<button>Deploy</button> <button type="button" id="cancel-deploy" class="secondary">Cancel</button>
+</form></details>
+<p id="app-message" role="status"></p>
+<div id="app-history" hidden><div class="heading"><h3 id="app-title"></h3><button class="secondary" id="refresh-logs">Refresh logs</button></div>
+<h4>Deployments</h4><div id="revisions"></div>
+<h4>Application logs · simulation</h4><pre id="log-lines" tabindex="0" aria-label="Simulated application logs"></pre></div>
+</section>
+<section id="request-panel" class="panel" hidden><h2>Request a simulated instance</h2><p>Fixture: 1 vCPU · 512 MiB RAM · 2 GiB persistent disk. These values do not represent the Dell’s capacity.</p><form id="instance-form" class="inline"><label for="base-image">Machine image</label><select id="base-image"></select><label for="instance-name">Instance name</label><input id="instance-name" placeholder="first-instance" maxlength="64" required><button>Request instance</button></form></section>
+<section id="library" class="panel" hidden>
+<h2>Launch library</h2>
+<p>Save simulated configurations for this project. Launches create a new instance with fresh disks and no network connection. No files or running memory are copied.</p>
+<div id="library-tools">
+<form id="template-form" class="inline">
+<label for="template-name">Template name</label><input id="template-name" maxlength="64" required placeholder="Practice lab">
+<label for="template-image">Base image</label><select id="template-image"></select>
+<label for="template-data">Extra disk (MiB, 0 for none)</label><input id="template-data" type="number" min="0" max="32768" value="0" required>
+<button>Save template</button></form>
+<h3>Copy a stopped instance</h3>
+<p class="muted">An image saves the OS choice. Snapshots and clones also preserve the data disk layout. Cloning launches immediately.</p>
+<p id="no-source">Stop an instance to enable copying.</p>
+<form id="capture-form" class="inline" hidden><label for="source-vm">Source</label><select id="source-vm" required></select>
+<label for="copy-kind">Action</label><select id="copy-kind"><option value="snapshot">Save snapshot</option><option value="image">Save machine image</option><option value="clone">Clone instance</option></select>
+<label for="copy-name">New name</label><input id="copy-name" maxlength="64" required><button id="copy-submit">Save snapshot</button></form>
+</div>
+<h3>Saved configurations</h3>
+<div id="saved-items"></div>
+<form id="launch-form" class="inline" hidden><label for="saved-source">Launch from</label><select id="saved-source" required></select><label for="launch-name">New instance name</label><input id="launch-name" required maxlength="64"><button>Launch instance</button></form>
+<p id="library-result" role="status"></p>
+</section>
+<section class="panel"><div class="heading"><h2>Instances</h2><button id="refresh" class="secondary">Refresh</button></div><p id="empty">No instances yet.</p><div id="instances" class="instances"></div></section>
 <section class="panel"><h2>Latest operation</h2><p id="operation">No operation submitted in this session.</p></section>
-<section class="panel"><h2>Persistent volumes</h2><p>Stopping or deleting an instance retains its disk. Volume deletion is not implemented in this foundation.</p><ul id="volumes"></ul></section></div>
-<footer>Mac: source and development · Dell: future host validation<br>Private beta, real provisioning, metering and recovery certification remain pending.</footer></main></body></html>
+<section id="activity" class="panel" hidden>
+ <div class="heading"><h2>Project activity</h2><button class="secondary" id="reload-history">Refresh activity</button></div>
+ <label for="activity-instance">Instance</label>
+ <select id="activity-instance"></select>
+ <div class="actions"><button id="operations-view" aria-pressed="false">Operation history</button><button id="audit-view" aria-pressed="true">Audit log</button></div>
+ <p class="muted" id="activity-info" role="status"></p>
+ <div id="entries"></div>
+ <button class="secondary" id="more-history" hidden>Show more</button>
+</section>
+<section class="panel" id="infra" hidden><div id="network-section">
+<h2>Virtual networks</h2>
+<p>Stop an instance to change connections or disks. A private IP remains assigned across restarts.</p>
+<form id="network-form" class="inline"><label for="network-name">Network name</label><input id="network-name" required maxlength="64" placeholder="private"><button>Create network</button></form>
+<div id="networks"></div>
+</div><div id="disk-section"><h2>Persistent volumes</h2>
+<p>Deleting an instance retains its disks. Delete a detached disk to release its storage quota.</p>
+<form id="volume-form" class="inline"><label for="volume-name">Disk name</label><input id="volume-name" required maxlength="64" placeholder="data"><label for="volume-size">Size (MiB)</label><input id="volume-size" type="number" min="1" max="32768" value="1024" required><button>Create volume</button></form>
+<div id="volumes"></div></div><p role="status" id="infra-note"></p></section>
+</div></div></div></div></main><dialog id="preview-import" aria-labelledby="preview-heading">
+ <div class="heading"><h2 id="preview-heading">Import offline preview</h2><button class="secondary" id="preview-close">Close</button></div>
+ <p id="preview-host"></p>
+ <p>Files are unverified observations. Importing cannot pair this host or enable workloads.</p>
+ <label for="preview-file">Cloud Frame preview file · JSON up to 8 KiB</label>
+ <input id="preview-file" type="file" accept=".json,application/json">
+ <p id="preview-summary" role="status"></p>
+ <button id="preview-save" hidden>Import measurement</button>
+</dialog>
+<dialog id="host-review"  aria-labelledby="host-review-title">
+ <div class="heading"><h2 id="host-review-title">Host readiness</h2><button class="secondary" id="close-review" autofocus>Close</button></div>
+ <div id="host-review-body"></div>
+ <div class="review-footer"><small>Offline evidence · Times in UTC</small><button id="export-review" hidden>Download JSON</button></div>
+</dialog>
+</body></html>

@@ -1,5 +1,6 @@
+import type {Action} from './providers.js';
 import {transaction,type DB} from '../control-plane/database.js';
-export type Command = {resourceId:string;generation:string;action:string;desiredState:string};
+export type Command = {resourceId:string;generation:string;action:Action;desiredState:"running"|"stopped"|"deleted"};
 export interface RuntimeAdapter { apply(command:Command):Promise<{state:string}>; }
 export class SimulatedAdapter implements RuntimeAdapter {
  constructor(private db:DB){}

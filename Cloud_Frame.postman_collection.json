@@ -1,0 +1,1899 @@
+{
+  "info": {
+    "name": "Cloud Frame · API testing",
+    "description": "Supply a local bearer token. Replace example IDs with real response IDs. Use a fresh Idempotency-Key per change and reuse it only for an identical retry. Send individual requests, including deletes, with care.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:4310",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "hostId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "certificateId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "projectId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "storeId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "secretId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "appId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "instanceId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "operationId",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "hosts",
+      "item": [
+        {
+          "name": "Infrastructure hosts and latest measurements (operator)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/v1/hosts",
+            "header": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "previews",
+      "item": [
+        {
+          "name": "Import offline evidence only (operator)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/hosts/{{hostId}}/previews",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"kind\": \"cloud-frame.preview.v1\",\n  \"hostId\": \"11111111-1111-4111-8111-111111111111\",\n  \"sample\": {\n    \"version\": 1,\n    \"sampleId\": \"11111111-1111-4111-8111-111111111111\",\n    \"observedUtc\": \"2026-01-01T00:00:00.000Z\",\n    \"availableMiB\": 512,\n    \"freeBytes\": 1024,\n    \"cpuPercent\": 10,\n    \"uptimeSeconds\": 90\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "readiness",
+      "item": [
+        {
+          "name": "Review clock history and pairing checks (operator)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/v1/hosts/{{hostId}}/readiness",
+            "header": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "lifecycle",
+      "item": [
+        {
+          "name": "Change admission mode (operator) · drain",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/hosts/{{hostId}}/lifecycle",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"drain\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Change admission mode (operator) · maintenance",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/hosts/{{hostId}}/lifecycle",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"maintenance\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Change admission mode (operator) · resume",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/hosts/{{hostId}}/lifecycle",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"resume\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "{certificateId}",
+      "item": [
+        {
+          "name": "Look up an issued course certificate by exact ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/v1/academy/certificates/{{certificateId}}",
+            "header": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "academy",
+      "item": [
+        {
+          "name": "Choose a path or submit a graded attempt · path",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/academy/learning",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"path\",\n  \"path\": \"delivery\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Choose a path or submit a graded attempt · quiz",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/academy/learning",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"quiz\",\n  \"course\": \"foundations\",\n  \"answers\": [\n    0,\n    0,\n    0\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Choose a path or submit a graded attempt · assessment",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/academy/learning",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"assessment\",\n  \"course\": \"foundations\",\n  \"answers\": [\n    0,\n    0,\n    0,\n    0\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Personal courses, progress and current practice session",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/v1/academy",
+            "header": []
+          }
+        },
+        {
+          "name": "Operate a private simulated sandbox · begin",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/academy",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"begin\",\n  \"lab\": \"compute\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Operate a private simulated sandbox · end",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/academy",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"end\",\n  \"id\": \"11111111-1111-4111-8111-111111111111\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Operate a private simulated sandbox · check",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/academy",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"check\",\n  \"id\": \"11111111-1111-4111-8111-111111111111\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Operate a private simulated sandbox · reset",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/academy",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"reset\",\n  \"id\": \"11111111-1111-4111-8111-111111111111\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Operate a private simulated sandbox · run",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/academy",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"run\",\n  \"id\": \"11111111-1111-4111-8111-111111111111\",\n  \"step\": \"create\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "data",
+      "item": [
+        {
+          "name": "Project stores and authorized secret metadata",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/v1/projects/{{projectId}}/data",
+            "header": []
+          }
+        },
+        {
+          "name": "Manage data, schedules and restoration · database",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/projects/{{projectId}}/data",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"database\",\n  \"name\": \"demo\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Manage data, schedules and restoration · bucket",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/projects/{{projectId}}/data",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"bucket\",\n  \"name\": \"demo\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Manage data, schedules and restoration · put",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/projects/{{projectId}}/data",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"put\",\n  \"id\": \"11111111-1111-4111-8111-111111111111\",\n  \"key\": \"example.txt\",\n  \"value\": \"sample\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Manage data, schedules and restoration · removeEntry",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/projects/{{projectId}}/data",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"removeEntry\",\n  \"id\": \"11111111-1111-4111-8111-111111111111\",\n  \"key\": \"example.txt\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Manage data, schedules and restoration · start",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/projects/{{projectId}}/data",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"start\",\n  \"id\": \"11111111-1111-4111-8111-111111111111\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Manage data, schedules and restoration · stop",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/projects/{{projectId}}/data",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"stop\",\n  \"id\": \"11111111-1111-4111-8111-111111111111\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Manage data, schedules and restoration · delete",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/projects/{{projectId}}/data",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"delete\",\n  \"id\": \"11111111-1111-4111-8111-111111111111\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Manage data, schedules and restoration · backup",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/projects/{{projectId}}/data",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"backup\",\n  \"id\": \"11111111-1111-4111-8111-111111111111\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Manage data, schedules and restoration · schedule",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/projects/{{projectId}}/data",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"schedule\",\n  \"id\": \"11111111-1111-4111-8111-111111111111\",\n  \"interval\": \"daily\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Manage data, schedules and restoration · restore",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/projects/{{projectId}}/data",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"restore\",\n  \"id\": \"11111111-1111-4111-8111-111111111111\",\n  \"backupId\": \"11111111-1111-4111-8111-111111111111\",\n  \"name\": \"demo\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Entries and recent recovery points",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/v1/projects/{{projectId}}/data/{{storeId}}",
+            "header": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "secrets",
+      "item": [
+        {
+          "name": "Owner creates, rotates or deletes a secret · create",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/projects/{{projectId}}/secrets",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"create\",\n  \"name\": \"DEMO_KEY\",\n  \"value\": \"sample\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Owner creates, rotates or deletes a secret · rotate",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/projects/{{projectId}}/secrets",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"rotate\",\n  \"id\": \"11111111-1111-4111-8111-111111111111\",\n  \"value\": \"sample\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Owner creates, rotates or deletes a secret · delete",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/projects/{{projectId}}/secrets",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"delete\",\n  \"id\": \"11111111-1111-4111-8111-111111111111\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Audited owner-only reveal",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/v1/projects/{{projectId}}/secrets/{{secretId}}",
+            "header": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "applications",
+      "item": [
+        {
+          "name": "List simulated containers",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/v1/projects/{{projectId}}/applications",
+            "header": []
+          }
+        },
+        {
+          "name": "Deploy or manage a simulated application · create",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/projects/{{projectId}}/applications",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"create\",\n  \"name\": \"demo\",\n  \"image\": \"sim-web:1\",\n  \"environment\": {\n    \"MODE\": \"demo\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Deploy or manage a simulated application · deploy",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/projects/{{projectId}}/applications",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"deploy\",\n  \"id\": \"11111111-1111-4111-8111-111111111111\",\n  \"image\": \"sim-web:1\",\n  \"environment\": {\n    \"MODE\": \"demo\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Deploy or manage a simulated application · rollback",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/projects/{{projectId}}/applications",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"rollback\",\n  \"id\": \"11111111-1111-4111-8111-111111111111\",\n  \"revision\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Deploy or manage a simulated application · start",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/projects/{{projectId}}/applications",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"start\",\n  \"id\": \"11111111-1111-4111-8111-111111111111\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Deploy or manage a simulated application · stop",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/projects/{{projectId}}/applications",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"stop\",\n  \"id\": \"11111111-1111-4111-8111-111111111111\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Deploy or manage a simulated application · restart",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/projects/{{projectId}}/applications",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"restart\",\n  \"id\": \"11111111-1111-4111-8111-111111111111\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Deploy or manage a simulated application · delete",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/projects/{{projectId}}/applications",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"delete\",\n  \"id\": \"11111111-1111-4111-8111-111111111111\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Recent revisions and simulated logs",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/v1/projects/{{projectId}}/applications/{{appId}}/history",
+            "header": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "library",
+      "item": [
+        {
+          "name": "List project templates, images and snapshots",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/v1/projects/{{projectId}}/library",
+            "header": []
+          }
+        },
+        {
+          "name": "Save or remove a simulated configuration · template",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/projects/{{projectId}}/library",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"template\",\n  \"name\": \"demo\",\n  \"imageId\": \"sim-linux\",\n  \"dataMiB\": 256\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Save or remove a simulated configuration · image",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/projects/{{projectId}}/library",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"image\",\n  \"name\": \"demo\",\n  \"instanceId\": \"11111111-1111-4111-8111-111111111111\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Save or remove a simulated configuration · snapshot",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/projects/{{projectId}}/library",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"snapshot\",\n  \"name\": \"demo\",\n  \"instanceId\": \"11111111-1111-4111-8111-111111111111\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Save or remove a simulated configuration · remove",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/projects/{{projectId}}/library",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"remove\",\n  \"id\": \"11111111-1111-4111-8111-111111111111\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "launch",
+      "item": [
+        {
+          "name": "Launch a saved configuration or clone a stopped instance · clone",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/projects/{{projectId}}/launch",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"clone\",\n  \"name\": \"demo\",\n  \"id\": \"11111111-1111-4111-8111-111111111111\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Launch a saved configuration or clone a stopped instance · launch",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/projects/{{projectId}}/launch",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"launch\",\n  \"name\": \"demo\",\n  \"id\": \"11111111-1111-4111-8111-111111111111\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "networks",
+      "item": [
+        {
+          "name": "Virtual networks and simulated IP leases",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/v1/projects/{{projectId}}/networks",
+            "header": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "infrastructure",
+      "item": [
+        {
+          "name": "Manage simulated networks and disks · createNetwork",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/projects/{{projectId}}/infrastructure",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"createNetwork\",\n  \"name\": \"demo\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Manage simulated networks and disks · createVolume",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/projects/{{projectId}}/infrastructure",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"createVolume\",\n  \"name\": \"demo\",\n  \"sizeMiB\": 512\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Manage simulated networks and disks · deleteNetwork",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/projects/{{projectId}}/infrastructure",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"deleteNetwork\",\n  \"id\": \"11111111-1111-4111-8111-111111111111\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Manage simulated networks and disks · deleteVolume",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/projects/{{projectId}}/infrastructure",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"deleteVolume\",\n  \"id\": \"11111111-1111-4111-8111-111111111111\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Manage simulated networks and disks · connect",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/projects/{{projectId}}/infrastructure",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"connect\",\n  \"id\": \"11111111-1111-4111-8111-111111111111\",\n  \"instanceId\": \"11111111-1111-4111-8111-111111111111\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Manage simulated networks and disks · disconnect",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/projects/{{projectId}}/infrastructure",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"disconnect\",\n  \"id\": \"11111111-1111-4111-8111-111111111111\",\n  \"instanceId\": \"11111111-1111-4111-8111-111111111111\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Manage simulated networks and disks · attach",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/projects/{{projectId}}/infrastructure",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"attach\",\n  \"id\": \"11111111-1111-4111-8111-111111111111\",\n  \"instanceId\": \"11111111-1111-4111-8111-111111111111\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Manage simulated networks and disks · detach",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/projects/{{projectId}}/infrastructure",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"detach\",\n  \"id\": \"11111111-1111-4111-8111-111111111111\",\n  \"instanceId\": \"11111111-1111-4111-8111-111111111111\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "me",
+      "item": [
+        {
+          "name": "Current account",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/v1/me",
+            "header": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "accounts",
+      "item": [
+        {
+          "name": "Operator managed accounts",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/v1/accounts",
+            "header": []
+          }
+        },
+        {
+          "name": "Create, rotate or disable a local key · create",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/accounts",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"learner\",\n  \"action\": \"create\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Create, rotate or disable a local key · rotate",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/accounts",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"learner\",\n  \"action\": \"rotate\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Create, rotate or disable a local key · disable",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/accounts",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"learner\",\n  \"action\": \"disable\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "members",
+      "item": [
+        {
+          "name": "Owner lists collaborators",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/v1/projects/{{projectId}}/members",
+            "header": []
+          }
+        },
+        {
+          "name": "Owner assigns or removes a role",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/projects/{{projectId}}/members",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"learner\",\n  \"role\": \"viewer\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "cleanup-preview",
+      "item": [
+        {
+          "name": "Preview stopping settled compute and retaining project data (owner)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/v1/projects/{{projectId}}/cleanup-preview",
+            "header": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "usage",
+      "item": [
+        {
+          "name": "Reservations and 20 most recent samples",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/v1/projects/{{projectId}}/usage",
+            "header": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "quota",
+      "item": [
+        {
+          "name": "Replace owned project limits as local operator",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/projects/{{projectId}}/quota",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cpuLimit\": 4,\n  \"memoryLimitMiB\": 4096,\n  \"diskLimitMiB\": 16384\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "operations",
+      "item": [
+        {
+          "name": "Accessible project operations, newest first",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/v1/projects/{{projectId}}/operations",
+            "header": []
+          }
+        },
+        {
+          "name": "Poll an owned durable operation",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/v1/operations/{{operationId}}",
+            "header": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "audit",
+      "item": [
+        {
+          "name": "Accessible project audit events, newest first",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/v1/projects/{{projectId}}/audit",
+            "header": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "status",
+      "item": [
+        {
+          "name": "Local operator only · all projects",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/v1/status",
+            "header": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "health",
+      "item": [
+        {
+          "name": "Database health",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/healthz",
+            "header": [],
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "catalogue",
+      "item": [
+        {
+          "name": "Simulation-only approved catalogue",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/v1/catalogue",
+            "header": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "projects",
+      "item": [
+        {
+          "name": "List accessible projects",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/v1/projects",
+            "header": []
+          }
+        },
+        {
+          "name": "Create an owned project",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/projects",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"demo\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "instances",
+      "item": [
+        {
+          "name": "List accessible instances including deletion tombstones",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/v1/projects/{{projectId}}/instances",
+            "header": []
+          }
+        },
+        {
+          "name": "Reserve capacity and queue a simulated instance",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/projects/{{projectId}}/instances",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"demo\",\n  \"imageId\": \"sim-linux\",\n  \"flavourId\": \"sim-tiny\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Read observed and desired states",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/v1/projects/{{projectId}}/instances/{{instanceId}}",
+            "header": []
+          }
+        },
+        {
+          "name": "Delete simulated instance; retain its volume",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/v1/projects/{{projectId}}/instances/{{instanceId}}",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Start, stop or restart · start",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/projects/{{projectId}}/instances/{{instanceId}}/actions",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"start\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Start, stop or restart · stop",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/projects/{{projectId}}/instances/{{instanceId}}/actions",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"stop\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Start, stop or restart · restart",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/projects/{{projectId}}/instances/{{instanceId}}/actions",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"restart\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "volumes",
+      "item": [
+        {
+          "name": "List attached and retained simulated volumes",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/v1/projects/{{projectId}}/volumes",
+            "header": []
+          }
+        }
+      ]
+    }
+  ]
+}

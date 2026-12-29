@@ -1,0 +1,29 @@
+# Review only. Replace placeholders before offline validation with ssh -G.
+Host cloud-frame-telemetry
+    HostName MAC_PRIVATE_HOSTNAME
+    User cf-tunnel
+    Port 22
+    HostKeyAlias cloud-frame-telemetry
+    HostKeyAlgorithms ssh-ed25519
+    StrictHostKeyChecking yes
+    UserKnownHostsFile ~/.ssh/cloud-frame-known-hosts
+    GlobalKnownHostsFile none
+    IdentityFile ~/.ssh/cloud-frame-tunnel
+    IdentitiesOnly yes
+    BatchMode yes
+    PasswordAuthentication no
+    KbdInteractiveAuthentication no
+    ForwardAgent no
+    ForwardX11 no
+    RequestTTY no
+    SessionType none
+    ExitOnForwardFailure yes
+    LocalForward 127.0.0.1:4311 127.0.0.1:4311
+    ControlMaster no
+    ControlPath none
+    ControlPersist no
+    UpdateHostKeys no
+    PreferredAuthentications publickey
+    PermitLocalCommand no
+    ProxyCommand none
+    GatewayPorts no

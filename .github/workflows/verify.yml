@@ -28,5 +28,5 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run contract:generate
-      - run: git diff --exit-code -- packages/contracts/openapi.json
+      - run: git diff --exit-code -- packages/contracts/openapi.json OpenAPI.yaml Postman.yaml Cloud_Frame.postman_collection.json
       - run: npm run check
