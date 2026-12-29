@@ -118,7 +118,7 @@ if(name==='all'){
  const app=await build();
  app.on('listening',()=>console.log(name+' ready (local simulation only)'));
  const monitor=name==='gateway'?createServer((_req,res)=>res.writeHead(404).end()):app;
- instrument(monitor,name,token(dir,name,'operator'),stateful.includes(name)&&name!=='worker'||name==='frontend'?token(dir,name,'gateway'):undefined,probe);
+ instrument(monitor,name,token(dir,name,'operator'),stateful.includes(name)&&name!=='worker'||name==='frontend'?token(dir,name,'gateway'):undefined,probe,monitor===app?undefined:app);
  if(name==='gateway'){
   const port=settings().port;
   if(port===4311)throw Error('Reserved receiver port');

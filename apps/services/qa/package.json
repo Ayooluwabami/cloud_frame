@@ -18,5 +18,6 @@
     "rollback": "node --import tsx ../../../scripts/workspace.ts qa rollback",
     "start:release": "node --import tsx ../../../scripts/workspace.ts qa start:release",
     "report": "node --import tsx ../../../scripts/workspace.ts qa report"
-  }
+  },
+  "department": "D18"
 }

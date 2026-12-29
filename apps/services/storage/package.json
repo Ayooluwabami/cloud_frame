@@ -17,5 +17,6 @@
     "deploy": "node --import tsx ../../../scripts/workspace.ts storage deploy",
     "rollback": "node --import tsx ../../../scripts/workspace.ts storage rollback",
     "start:release": "node --import tsx ../../../scripts/workspace.ts storage start:release"
-  }
+  },
+  "department": "D09"
 }

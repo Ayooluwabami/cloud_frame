@@ -17,5 +17,6 @@
     "deploy": "node --import tsx ../../../scripts/workspace.ts platform deploy",
     "rollback": "node --import tsx ../../../scripts/workspace.ts platform rollback",
     "start:release": "node --import tsx ../../../scripts/workspace.ts platform start:release"
-  }
+  },
+  "department": "D12"
 }

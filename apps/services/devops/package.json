@@ -18,5 +18,6 @@
     "rollback": "node --import tsx ../../../scripts/workspace.ts devops rollback",
     "start:release": "node --import tsx ../../../scripts/workspace.ts devops start:release",
     "report": "node --import tsx ../../../scripts/workspace.ts devops report"
-  }
+  },
+  "department": "D12"
 }

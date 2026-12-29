@@ -17,5 +17,6 @@
     "deploy": "node --import tsx ../../../scripts/workspace.ts audit deploy",
     "rollback": "node --import tsx ../../../scripts/workspace.ts audit rollback",
     "start:release": "node --import tsx ../../../scripts/workspace.ts audit start:release"
-  }
+  },
+  "department": "D14"
 }

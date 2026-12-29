@@ -17,5 +17,6 @@
     "deploy": "node --import tsx ../../../scripts/workspace.ts memberships deploy",
     "rollback": "node --import tsx ../../../scripts/workspace.ts memberships rollback",
     "start:release": "node --import tsx ../../../scripts/workspace.ts memberships start:release"
-  }
+  },
+  "department": "D16"
 }

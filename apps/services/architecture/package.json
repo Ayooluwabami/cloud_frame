@@ -18,5 +18,6 @@
     "rollback": "node --import tsx ../../../scripts/workspace.ts architecture rollback",
     "start:release": "node --import tsx ../../../scripts/workspace.ts architecture start:release",
     "report": "node --import tsx ../../../scripts/workspace.ts architecture report"
-  }
+  },
+  "department": "D02"
 }

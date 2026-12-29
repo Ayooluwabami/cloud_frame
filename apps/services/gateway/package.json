@@ -17,5 +17,6 @@
     "deploy": "node --import tsx ../../../scripts/workspace.ts gateway deploy",
     "rollback": "node --import tsx ../../../scripts/workspace.ts gateway rollback",
     "start:release": "node --import tsx ../../../scripts/workspace.ts gateway start:release"
-  }
+  },
+  "department": "D05"
 }

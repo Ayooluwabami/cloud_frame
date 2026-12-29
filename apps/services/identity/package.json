@@ -17,5 +17,6 @@
     "deploy": "node --import tsx ../../../scripts/workspace.ts identity deploy",
     "rollback": "node --import tsx ../../../scripts/workspace.ts identity rollback",
     "start:release": "node --import tsx ../../../scripts/workspace.ts identity start:release"
-  }
+  },
+  "department": "D16"
 }

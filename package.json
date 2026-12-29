@@ -37,7 +37,9 @@
     "metrics": "npm run metrics --workspaces",
     "deploy:services": "node --import tsx scripts/fleet.ts deploy",
     "rollback:services": "node --import tsx scripts/fleet.ts rollback",
-    "start:releases": "node --import tsx scripts/fleet.ts start"
+    "start:releases": "node --import tsx scripts/fleet.ts start",
+    "sharding:drill": "node --import tsx scripts/sharding-drill.ts",
+    "departments": "node --import tsx scripts/departments.ts"
   },
   "dependencies": {
     "ajv": "8.20.0",

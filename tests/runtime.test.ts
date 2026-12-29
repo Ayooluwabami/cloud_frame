@@ -34,6 +34,10 @@ test('caller credentials are scoped, spoofed headers are stripped and probes are
   assert.equal(await direct(token(dir,'backend','gateway'),'/v1/catalogue'),401);
   assert.equal(await direct(token(dir,'product','gateway'),'/internal/ready'),401);
   assert.equal(JSON.parse(await inspect(dir,'product','metrics')).denied,2);
+  const counters=JSON.parse(await inspect(dir,'product','metrics'));
+  assert.equal(counters.requests,2);
+  assert.equal(counters.samples,2);
+  assert(counters.p99Ms>=counters.p95Ms);
   down=true;
   await assert.rejects(inspect(dir,'product','ready'),/503/);
   assert.equal(JSON.parse(await inspect(dir,'product','live')).ok,true);

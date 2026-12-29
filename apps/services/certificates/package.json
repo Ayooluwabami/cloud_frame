@@ -17,5 +17,6 @@
     "deploy": "node --import tsx ../../../scripts/workspace.ts certificates deploy",
     "rollback": "node --import tsx ../../../scripts/workspace.ts certificates rollback",
     "start:release": "node --import tsx ../../../scripts/workspace.ts certificates start:release"
-  }
+  },
+  "department": "D22"
 }

@@ -17,5 +17,6 @@
     "deploy": "node --import tsx ../../../scripts/workspace.ts academy deploy",
     "rollback": "node --import tsx ../../../scripts/workspace.ts academy rollback",
     "start:release": "node --import tsx ../../../scripts/workspace.ts academy start:release"
-  }
+  },
+  "department": "D22"
 }

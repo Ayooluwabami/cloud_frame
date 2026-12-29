@@ -16,17 +16,29 @@ export function token(dir:string,name:string,kind:'gateway'|'operator'){
 function valid(input:unknown,key:string){
  return typeof input==='string'&&Buffer.byteLength(input)===key.length&&timingSafeEqual(Buffer.from(input),Buffer.from(key));
 }
-export function instrument(app:Server,name:string,operator:string,peer:string|undefined,probe:()=>Promise<void>){
+export function instrument(app:Server,name:string,operator:string,peer:string|undefined,probe:()=>Promise<void>,edge?:Server){
  const stats={requests:0,failures:0,denied:0,totalMs:0};
+ const samples:number[]=[];
+ function track(res:import('node:http').ServerResponse){
+  const start=performance.now();
+  res.once('finish',()=>{
+   const elapsed=performance.now()-start;
+   if(res.statusCode>=500)stats.failures++;
+   samples[stats.requests++%512]=elapsed;
+   stats.totalMs+=elapsed;
+  });
+ }
+ function percentile(q:number){
+  if(!samples.length)return null;
+  const sorted=[...samples].sort((a,b)=>a-b);
+  return Number(sorted[Math.ceil(q*sorted.length)-1]!.toFixed(2));
+ }
+ edge?.prependListener('request',(_req,res)=>track(res));
  const handlers=app.listeners('request') as RequestListener[];
  app.removeAllListeners('request');
  app.on('request',async(req,res)=>{
-  const start=performance.now();
-  res.once('finish',()=>{
-   stats.requests++;if(res.statusCode>=500)stats.failures++;
-   stats.totalMs+=Math.round(performance.now()-start);
-  });
   const internal=req.url?.startsWith('/internal/');
+  if(!internal&&!edge)track(res);
   const credential=req.headers['x-cf-service'];
   delete req.headers['x-cf-service'];
   if(!valid(credential,operator)&&(internal||!peer||!valid(credential,peer))){
@@ -36,7 +48,7 @@ export function instrument(app:Server,name:string,operator:string,peer:string|un
    let ready=true;
    if(req.url==='/internal/ready')try{await probe();}catch{ready=false;}
    res.writeHead(ready?200:503,{'Content-Type':'application/json','Cache-Control':'no-store'});
-   res.end(JSON.stringify({name,mode:'simulation',ok:ready,uptime:Math.floor(process.uptime()),...stats}));return;
+   res.end(JSON.stringify({name,mode:'simulation',ok:ready,uptime:Math.floor(process.uptime()),...stats,p95Ms:percentile(.95),p99Ms:percentile(.99),samples:samples.length}));return;
   }
   for(const handler of handlers)handler(req,res);
  });

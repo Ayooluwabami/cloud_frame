@@ -17,5 +17,6 @@
     "deploy": "node --import tsx ../../../scripts/workspace.ts observability deploy",
     "rollback": "node --import tsx ../../../scripts/workspace.ts observability rollback",
     "start:release": "node --import tsx ../../../scripts/workspace.ts observability start:release"
-  }
+  },
+  "department": "D14"
 }

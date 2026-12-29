@@ -18,5 +18,6 @@
     "rollback": "node --import tsx ../../../scripts/workspace.ts integrations rollback",
     "start:release": "node --import tsx ../../../scripts/workspace.ts integrations start:release",
     "report": "node --import tsx ../../../scripts/workspace.ts integrations report"
-  }
+  },
+  "department": "D06"
 }

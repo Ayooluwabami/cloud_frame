@@ -17,5 +17,6 @@
     "deploy": "node --import tsx ../../../scripts/workspace.ts recovery deploy",
     "rollback": "node --import tsx ../../../scripts/workspace.ts recovery rollback",
     "start:release": "node --import tsx ../../../scripts/workspace.ts recovery start:release"
-  }
+  },
+  "department": "D15"
 }

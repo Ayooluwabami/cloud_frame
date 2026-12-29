@@ -17,5 +17,6 @@
     "deploy": "node --import tsx ../../../scripts/workspace.ts finops deploy",
     "rollback": "node --import tsx ../../../scripts/workspace.ts finops rollback",
     "start:release": "node --import tsx ../../../scripts/workspace.ts finops start:release"
-  }
+  },
+  "department": "D19"
 }

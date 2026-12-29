@@ -17,5 +17,6 @@
     "deploy": "node --import tsx ../../../scripts/workspace.ts networking deploy",
     "rollback": "node --import tsx ../../../scripts/workspace.ts networking rollback",
     "start:release": "node --import tsx ../../../scripts/workspace.ts networking start:release"
-  }
+  },
+  "department": "D08"
 }

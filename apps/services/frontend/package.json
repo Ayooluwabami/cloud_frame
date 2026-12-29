@@ -17,5 +17,6 @@
     "deploy": "node --import tsx ../../../scripts/workspace.ts frontend deploy",
     "rollback": "node --import tsx ../../../scripts/workspace.ts frontend rollback",
     "start:release": "node --import tsx ../../../scripts/workspace.ts frontend start:release"
-  }
+  },
+  "department": "D04"
 }

@@ -2,6 +2,8 @@
 
 ## Read first
 
+Start with [Solution architecture and requirements](design/SOLUTION_ARCHITECTURE.md), then [service operations](design/SERVICES.md).
+
 1. [Implementation status and backlog](backlog/IMPLEMENTATION.md)
 2. [First workflow and state transitions](design/FIRST_WORKFLOW.md)
 3. [Mac development decisions](adr/ADR-002-MAC-FOUNDATION.md)

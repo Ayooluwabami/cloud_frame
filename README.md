@@ -1,5 +1,8 @@
 # Cloud Frame
 
+[Solution architecture, service boundaries and database sharding](docs/design/SOLUTION_ARCHITECTURE.md) · [Monorepo controls](docs/design/SERVICES.md)
+
+
 A private cloud learning platform, developed on the Mac with a future workload host on the Dell. This repository contains the planning baseline and a working **local control-plane simulation**. It does not provision real virtual machines or satisfy the private-beta release gate.
 
 ## Run on the Mac
