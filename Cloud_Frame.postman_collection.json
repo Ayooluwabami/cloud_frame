@@ -1654,6 +1654,14 @@
       "name": "status",
       "item": [
         {
+          "name": "Local operator only · service readiness, performance and capacity review",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/v1/status/departments",
+            "header": []
+          }
+        },
+        {
           "name": "Local operator only · all projects",
           "request": {
             "method": "GET",

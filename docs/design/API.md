@@ -178,3 +178,7 @@ GET `/v1/projects/{projectId}/cleanup-preview` is owner-only. It models stopping
 ### POST /v1/hosts/{hostId}/previews
 
 Operator-only local import with Idempotency-Key. Supply PreviewPacket with kind cloud-frame.preview.v1, the matching hostId and one version 1 sample. Limit 8 KiB. Returns a PreviewReceipt on success. Reusing a key with identical data returns the original receipt. An identical sample with a different key returns stored=false. Conflicting samples or key reuse return 409. Invalid host binding or fields return 422. No live admission is possible. In Postman replace both host identifiers with the registered UUID and use a real preview instead of the example values.
+
+## Department monitoring
+
+GET /v1/status/departments requires local operator authentication. A single failed probe leaves other results available. Each department includes its ID, title and services. Missing measurements return null. The response excludes credentials, socket paths and raw error details. See [monitoring rules and provider comparison](CLOUD_COMPARISON.md#4-department-monitoring).

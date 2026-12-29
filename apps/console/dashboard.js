@@ -48,7 +48,7 @@ for(const [group,links] of Object.entries({Workspace:['overview','academy','acti
 $('project-icon').append(icon('projects'));
 const sections={
  academy:['academy'],
- account:['identity'],projects:['project-form'],monitoring:['monitor'],members:['sharing'],usage:['usage'],
+ account:['identity'],projects:['project-form'],monitoring:['departments','monitor'],members:['sharing'],usage:['usage'],
  backups:['backup-center'],data:['data-panel'],secrets:['vault'],applications:['applications'],instances:['request-panel','instances','operation'],
  library:['library'],activity:['activity'],networks:['infra'],storage:['infra']
 };
@@ -87,6 +87,7 @@ function route(){
  for(const el of $('service-pages').children)el.classList.toggle('away',!available||el.dataset.page!==(page==='storage'?'networks':page));
  $('network-section').hidden=page==='storage';
  $('disk-section').hidden=page!=='storage';
+ window.departmentPage?.(available&&page==='monitoring');
  academyRoute(page);
  if(page!=='secrets')clearSecret();
  if(page!=='account')hideKey();

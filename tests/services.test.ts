@@ -11,7 +11,7 @@ import type {ControlPlane} from '../packages/control-plane/service.js';
 test('each documented operation maps to a domain and both contracts agree',async()=>{
  const result=await reports.qa();
  assert.equal(result.matches,true);
- assert.equal(result.operations.length,43);
+ assert.equal(result.operations.length,44);
  assert.deepEqual(new Set([...result.operations.map(row=>row.owner),'frontend']),new Set(domains));
  assert.equal(domains.length+Object.keys(reports).length,28);
 });

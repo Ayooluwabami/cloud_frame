@@ -81,6 +81,9 @@ test('API enforces authentication, JSON schema, origin, errors and asynchronous 
  assert.equal((await fetch(base+'/v1/status')).status,401);
  const denied=await request('/v1/status','GET',undefined,{Authorization:'Bearer '+cfg.other});
  assert.equal(denied.status,403);conforms('Error',denied.body);
+ assert.equal((await fetch(base+'/v1/status/departments')).status,401);
+ assert.equal((await request('/v1/status/departments','GET',undefined,{Authorization:'Bearer '+cfg.other})).status,403);
+ conforms('DepartmentStatus',(await request('/v1/status/departments')).body);
  conforms('SimulationStatus',(await request('/v1/status')).body);
  assert.equal((await fetch(base+'/v1/projects')).status,401);
  assert.equal((await request('/v1/projects','POST',{name:'safe',owner_id:OTHER})).status,422);

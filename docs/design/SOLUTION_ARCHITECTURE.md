@@ -1,5 +1,7 @@
 # Cloud Frame | Solution architecture
 
+[AWS, Azure and Google Cloud comparison across all five areas](CLOUD_COMPARISON.md)
+
 Working design supplement to [SRS v0.3](../../v0.3/Cloud_Frame_SRS_v0.3.docx), [Architecture v0.3](../../v0.3/Cloud_Frame_Architecture_v0.3.docx) and the [104-row register](../../v0.3/Cloud_Frame_Requirements_Traceability_v0.3.csv). The register remains the acceptance baseline. Local tests cover parts of these requirements. No release gate changes here.
 
 ## 1. Functional requirements

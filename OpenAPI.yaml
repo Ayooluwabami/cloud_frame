@@ -930,6 +930,24 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
+  /v1/status/departments:
+    get:
+      operationId: departmentStatus
+      summary: Local operator only · service readiness, performance and capacity review
+      parameters: []
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DepartmentStatus"
+        default:
+          description: Structured error; see docs/design/API.md for status semantics
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
   /v1/status:
     get:
       operationId: simulationStatus
@@ -3283,6 +3301,85 @@ components:
         - current
         - canEdit
         - history
+    DepartmentStatus:
+      type: object
+      additionalProperties: false
+      properties:
+        mode:
+          const: simulation
+        observedAt:
+          type: string
+          format: date-time
+        items:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            properties:
+              id:
+                type: string
+              title:
+                type: string
+              services:
+                type: array
+                items:
+                  type: object
+                  additionalProperties: false
+                  properties:
+                    name:
+                      type: string
+                    state:
+                      enum:
+                        - ready
+                        - degraded
+                        - unreachable
+                    advice:
+                      type: string
+                    metrics:
+                      anyOf:
+                        - type: "null"
+                        - type: object
+                          additionalProperties: false
+                          properties:
+                            requests:
+                              type: integer
+                            failures:
+                              type: integer
+                            samples:
+                              type: integer
+                            p95Ms:
+                              type:
+                                - number
+                                - "null"
+                            p99Ms:
+                              type:
+                                - number
+                                - "null"
+                            rssMiB:
+                              type: integer
+                            uptime:
+                              type: integer
+                          required:
+                            - requests
+                            - failures
+                            - samples
+                            - p95Ms
+                            - p99Ms
+                            - rssMiB
+                            - uptime
+                  required:
+                    - name
+                    - state
+                    - advice
+                    - metrics
+            required:
+              - id
+              - title
+              - services
+      required:
+        - mode
+        - observedAt
+        - items
     SimulationStatus:
       type: object
       additionalProperties: false

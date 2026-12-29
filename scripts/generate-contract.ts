@@ -66,6 +66,11 @@ const schemas={
   volumes:arrayOf(obj({id:uuid,name:{type:['string','null']},sizeMiB:integer,state:str,boot:{type:'boolean'}})),
   retained:obj({stores:integer,schedules:integer,backups:integer,networks:integer,leases:integer,recipes:integer,secrets:integer})}),
  Usage:obj({role,capacity:obj({flavourId:str,quotaSlots:integer,availableSlots:integer,constraint:{enum:['none','paused','shared','quota']}}),current:obj(usageFields),canEdit:{type:'boolean'},history:{type:'array',items:obj({...usageFields,reason:str,recordedAt:{type:'string',format:'date-time'}})}}),
+ DepartmentStatus:obj({mode:{const:'simulation'},observedAt:timestamp,items:arrayOf(obj({id:str,title:str,services:arrayOf(obj({
+  name:str,state:{enum:['ready','degraded','unreachable']},advice:str,metrics:{anyOf:[{type:'null'},obj({
+   requests:integer,failures:integer,samples:integer,p95Ms:{type:['number','null']},p99Ms:{type:['number','null']},rssMiB:integer,uptime:integer
+  })]}
+ }))}))}),
  SimulationStatus:obj({attention:arrayOf(obj({operationId:uuid,projectId:uuid,resourceId:uuid,
   action:str,state:str,attempts:integer,ageSeconds:integer,reason:{enum:['exhausted','delayed','retry_due','retry_wait']},
   desired:str,observed:str,cpu:{type:['integer','null']},memoryMiB:{type:['integer','null']}})),backups:obj({stores:integer,scheduled:integer,overdue:integer,withoutCopy:integer}),mode:{const:'simulation'},poll_seconds:{type:['integer','null']},
@@ -123,6 +128,7 @@ const paths={
  '/v1/projects/{projectId}/quota':{parameters:[param('projectId')],post:operation('quota','Replace owned project limits as local operator',ref('Quota'),200,'Quota')},
  '/v1/projects/{projectId}/operations':{parameters:[param('projectId')],get:operation('operationHistory','Accessible project operations, newest first',list('Operation'))},
  '/v1/projects/{projectId}/audit':{parameters:[param('projectId')],get:operation('auditLog','Accessible project audit events, newest first',list('AuditEvent'))},
+ '/v1/status/departments':{get:operation('departmentStatus','Local operator only · service readiness, performance and capacity review',ref('DepartmentStatus'))},
  '/v1/status':{get:operation('simulationStatus','Local operator only · all projects',ref('SimulationStatus'))},
  '/healthz':{get:{...operation('health','Database health',ref('Health')),security:[]}},
  '/v1/catalogue':{get:operation('catalogue','Simulation-only approved catalogue',ref('Catalogue'))},

@@ -1,5 +1,7 @@
 # Documentation index
 
+[AWS, Azure and Google Cloud comparison across all five areas](design/CLOUD_COMPARISON.md)
+
 ## Read first
 
 Start with [Solution architecture and requirements](design/SOLUTION_ARCHITECTURE.md), then [service operations](design/SERVICES.md).

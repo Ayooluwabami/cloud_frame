@@ -48,12 +48,12 @@ export function instrument(app:Server,name:string,operator:string,peer:string|un
    let ready=true;
    if(req.url==='/internal/ready')try{await probe();}catch{ready=false;}
    res.writeHead(ready?200:503,{'Content-Type':'application/json','Cache-Control':'no-store'});
-   res.end(JSON.stringify({name,mode:'simulation',ok:ready,uptime:Math.floor(process.uptime()),...stats,p95Ms:percentile(.95),p99Ms:percentile(.99),samples:samples.length}));return;
+   res.end(JSON.stringify({name,mode:'simulation',ok:ready,rssMiB:Math.ceil(process.memoryUsage().rss/1048576),uptime:Math.floor(process.uptime()),...stats,p95Ms:percentile(.95),p99Ms:percentile(.99),samples:samples.length}));return;
   }
   for(const handler of handlers)handler(req,res);
  });
 }
-export function inspect(dir:string,name:string,what:string){
+export function inspect(dir:string,name:string,what:string,timeout=10000){
  if(!['live','ready','metrics','report'].includes(what))throw Error('Unknown probe');
  const key=token(dir,name,'operator');
  return new Promise<string>((resolve,reject)=>{
@@ -63,7 +63,7 @@ export function inspect(dir:string,name:string,what:string){
    res.on('error',reject);
    res.on('end',()=>res.statusCode===200?resolve(result):reject(Error(name+' unavailable: '+res.statusCode)));
   });
-  req.setTimeout(10000,()=>req.destroy(Error('Probe timed out')));
+  req.setTimeout(timeout,()=>req.destroy(Error('Probe timed out')));
   req.on('error',reject);req.end();
  });
 }

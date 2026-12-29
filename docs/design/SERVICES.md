@@ -1,5 +1,7 @@
 # Cloud Frame local services
 
+[AWS, Azure and Google Cloud comparison across all five areas](CLOUD_COMPARISON.md)
+
 One npm workspace per process. The root package coordinates 30 workspaces. This is a single-Mac simulation. The Windows agent is excluded.
 
 ## Start and stop

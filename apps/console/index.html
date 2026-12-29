@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cloud Frame · Development console</title><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/dashboard.css"><script src="/app.js" defer></script><script src="/readiness.js" defer></script><script src="/dashboard.js" defer></script><link rel="stylesheet" href="/academy.css"><script src="/learning.js" defer></script><script src="/academy.js" defer></script></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cloud Frame · Development console</title><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/dashboard.css"><script src="/app.js" defer></script><script src="/readiness.js" defer></script><script src="/dashboard.js" defer></script><link rel="stylesheet" href="/academy.css"><script src="/learning.js" defer></script><script src="/academy.js" defer></script><script src="/departments.js" defer></script><link rel="stylesheet" href="/departments.css"></head>
 <body>
 <main>
 <section id="connect-panel">
@@ -64,6 +64,19 @@
 <button>Create account</button></form>
 <div id="issued" hidden><p>Save this access key now. It cannot be retrieved later.</p><code id="new-key"></code> <button id="dismiss" class="secondary">Hide key</button></div>
 <ul id="account-list"></ul></details></section>
+<section id="departments" class="panel" aria-labelledby="dept-heading">
+ <div class="heading"><h2 id="dept-heading">Department health</h2><button type="button" id="dept-refresh" class="secondary">Refresh</button></div>
+ <p id="dept-time" role="status">Waiting for operator access</p>
+ <div id="dept-summary"></div>
+ <div id="dept-tools">
+  <label>Department<select id="dept-filter"><option value="">All departments</option></select></label>
+  <label>Show<select id="dept-state"><option value="">All services</option><option value="issues">Needs attention</option><option value="review">Capacity review</option><option value="ready">Ready</option><option value="degraded">Degraded</option><option value="unreachable">Unreachable</option></select></label>
+  <label>Find service<input id="dept-search" type="search" placeholder="Name or department ID"></label>
+ </div>
+ <div id="dept-list"></div>
+ <details><summary>How to interpret these signals</summary><p>Requests and 5xx errors count completed HTTP calls since startup. Latency uses up to 512 recent completions. RAM is resident process memory. Internal probes are excluded. Worker jobs and report generation need separate timing.</p>
+ <p>At 50 samples, p95 of 300 ms or more prompts a capacity review. Check CPU, database waits and workload trends before scaling. A 1% error rate or failed readiness takes priority. These are local guides. No automatic scaling occurs.</p></details>
+</section>
 <section id="monitor" class="panel" hidden aria-labelledby="monitor-title">
  <div class="heading"><h2 id="monitor-title">Worker status</h2><small id="updated"></small></div>
  <p class="muted">Simulation · Capacity remaining after reservations</p>
