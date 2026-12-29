@@ -1,0 +1,22 @@
+{
+  "name": "@cloud-frame/documentation",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Guide and design file hashes",
+  "engines": {
+    "node": ">=22.14"
+  },
+  "scripts": {
+    "dev": "node --import tsx ../../../scripts/workspace.ts documentation dev",
+    "start": "node --import tsx ../../../scripts/workspace.ts documentation start",
+    "build": "node --import tsx ../../../scripts/workspace.ts documentation build",
+    "test": "node --import tsx ../../../scripts/workspace.ts documentation test",
+    "health": "node --import tsx ../../../scripts/workspace.ts documentation health",
+    "metrics": "node --import tsx ../../../scripts/workspace.ts documentation metrics",
+    "deploy": "node --import tsx ../../../scripts/workspace.ts documentation deploy",
+    "rollback": "node --import tsx ../../../scripts/workspace.ts documentation rollback",
+    "start:release": "node --import tsx ../../../scripts/workspace.ts documentation start:release",
+    "report": "node --import tsx ../../../scripts/workspace.ts documentation report"
+  }
+}

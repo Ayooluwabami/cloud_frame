@@ -1,0 +1,21 @@
+{
+  "name": "@cloud-frame/memberships",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Project membership and role changes",
+  "engines": {
+    "node": ">=22.14"
+  },
+  "scripts": {
+    "dev": "node --import tsx ../../../scripts/workspace.ts memberships dev",
+    "start": "node --import tsx ../../../scripts/workspace.ts memberships start",
+    "build": "node --import tsx ../../../scripts/workspace.ts memberships build",
+    "test": "node --import tsx ../../../scripts/workspace.ts memberships test",
+    "health": "node --import tsx ../../../scripts/workspace.ts memberships health",
+    "metrics": "node --import tsx ../../../scripts/workspace.ts memberships metrics",
+    "deploy": "node --import tsx ../../../scripts/workspace.ts memberships deploy",
+    "rollback": "node --import tsx ../../../scripts/workspace.ts memberships rollback",
+    "start:release": "node --import tsx ../../../scripts/workspace.ts memberships start:release"
+  }
+}

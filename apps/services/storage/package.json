@@ -1,0 +1,21 @@
+{
+  "name": "@cloud-frame/storage",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Volume listings",
+  "engines": {
+    "node": ">=22.14"
+  },
+  "scripts": {
+    "dev": "node --import tsx ../../../scripts/workspace.ts storage dev",
+    "start": "node --import tsx ../../../scripts/workspace.ts storage start",
+    "build": "node --import tsx ../../../scripts/workspace.ts storage build",
+    "test": "node --import tsx ../../../scripts/workspace.ts storage test",
+    "health": "node --import tsx ../../../scripts/workspace.ts storage health",
+    "metrics": "node --import tsx ../../../scripts/workspace.ts storage metrics",
+    "deploy": "node --import tsx ../../../scripts/workspace.ts storage deploy",
+    "rollback": "node --import tsx ../../../scripts/workspace.ts storage rollback",
+    "start:release": "node --import tsx ../../../scripts/workspace.ts storage start:release"
+  }
+}

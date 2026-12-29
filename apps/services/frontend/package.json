@@ -1,0 +1,21 @@
+{
+  "name": "@cloud-frame/frontend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Allowlisted console assets",
+  "engines": {
+    "node": ">=22.14"
+  },
+  "scripts": {
+    "dev": "node --import tsx ../../../scripts/workspace.ts frontend dev",
+    "start": "node --import tsx ../../../scripts/workspace.ts frontend start",
+    "build": "node --import tsx ../../../scripts/workspace.ts frontend build",
+    "test": "node --import tsx ../../../scripts/workspace.ts frontend test",
+    "health": "node --import tsx ../../../scripts/workspace.ts frontend health",
+    "metrics": "node --import tsx ../../../scripts/workspace.ts frontend metrics",
+    "deploy": "node --import tsx ../../../scripts/workspace.ts frontend deploy",
+    "rollback": "node --import tsx ../../../scripts/workspace.ts frontend rollback",
+    "start:release": "node --import tsx ../../../scripts/workspace.ts frontend start:release"
+  }
+}

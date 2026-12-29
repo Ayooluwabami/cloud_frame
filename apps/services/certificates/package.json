@@ -1,0 +1,21 @@
+{
+  "name": "@cloud-frame/certificates",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Read-only Academy certificate verification",
+  "engines": {
+    "node": ">=22.14"
+  },
+  "scripts": {
+    "dev": "node --import tsx ../../../scripts/workspace.ts certificates dev",
+    "start": "node --import tsx ../../../scripts/workspace.ts certificates start",
+    "build": "node --import tsx ../../../scripts/workspace.ts certificates build",
+    "test": "node --import tsx ../../../scripts/workspace.ts certificates test",
+    "health": "node --import tsx ../../../scripts/workspace.ts certificates health",
+    "metrics": "node --import tsx ../../../scripts/workspace.ts certificates metrics",
+    "deploy": "node --import tsx ../../../scripts/workspace.ts certificates deploy",
+    "rollback": "node --import tsx ../../../scripts/workspace.ts certificates rollback",
+    "start:release": "node --import tsx ../../../scripts/workspace.ts certificates start:release"
+  }
+}

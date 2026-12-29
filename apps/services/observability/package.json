@@ -1,0 +1,21 @@
+{
+  "name": "@cloud-frame/observability",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Operations and audit history",
+  "engines": {
+    "node": ">=22.14"
+  },
+  "scripts": {
+    "dev": "node --import tsx ../../../scripts/workspace.ts observability dev",
+    "start": "node --import tsx ../../../scripts/workspace.ts observability start",
+    "build": "node --import tsx ../../../scripts/workspace.ts observability build",
+    "test": "node --import tsx ../../../scripts/workspace.ts observability test",
+    "health": "node --import tsx ../../../scripts/workspace.ts observability health",
+    "metrics": "node --import tsx ../../../scripts/workspace.ts observability metrics",
+    "deploy": "node --import tsx ../../../scripts/workspace.ts observability deploy",
+    "rollback": "node --import tsx ../../../scripts/workspace.ts observability rollback",
+    "start:release": "node --import tsx ../../../scripts/workspace.ts observability start:release"
+  }
+}

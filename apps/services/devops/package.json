@@ -1,0 +1,22 @@
+{
+  "name": "@cloud-frame/devops",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Migration and CI file hashes",
+  "engines": {
+    "node": ">=22.14"
+  },
+  "scripts": {
+    "dev": "node --import tsx ../../../scripts/workspace.ts devops dev",
+    "start": "node --import tsx ../../../scripts/workspace.ts devops start",
+    "build": "node --import tsx ../../../scripts/workspace.ts devops build",
+    "test": "node --import tsx ../../../scripts/workspace.ts devops test",
+    "health": "node --import tsx ../../../scripts/workspace.ts devops health",
+    "metrics": "node --import tsx ../../../scripts/workspace.ts devops metrics",
+    "deploy": "node --import tsx ../../../scripts/workspace.ts devops deploy",
+    "rollback": "node --import tsx ../../../scripts/workspace.ts devops rollback",
+    "start:release": "node --import tsx ../../../scripts/workspace.ts devops start:release",
+    "report": "node --import tsx ../../../scripts/workspace.ts devops report"
+  }
+}

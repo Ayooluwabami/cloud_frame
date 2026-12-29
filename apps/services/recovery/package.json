@@ -1,0 +1,21 @@
+{
+  "name": "@cloud-frame/recovery",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Cleanup preview",
+  "engines": {
+    "node": ">=22.14"
+  },
+  "scripts": {
+    "dev": "node --import tsx ../../../scripts/workspace.ts recovery dev",
+    "start": "node --import tsx ../../../scripts/workspace.ts recovery start",
+    "build": "node --import tsx ../../../scripts/workspace.ts recovery build",
+    "test": "node --import tsx ../../../scripts/workspace.ts recovery test",
+    "health": "node --import tsx ../../../scripts/workspace.ts recovery health",
+    "metrics": "node --import tsx ../../../scripts/workspace.ts recovery metrics",
+    "deploy": "node --import tsx ../../../scripts/workspace.ts recovery deploy",
+    "rollback": "node --import tsx ../../../scripts/workspace.ts recovery rollback",
+    "start:release": "node --import tsx ../../../scripts/workspace.ts recovery start:release"
+  }
+}

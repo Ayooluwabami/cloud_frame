@@ -1,0 +1,21 @@
+{
+  "name": "@cloud-frame/compute",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Instances, library and launch",
+  "engines": {
+    "node": ">=22.14"
+  },
+  "scripts": {
+    "dev": "node --import tsx ../../../scripts/workspace.ts compute dev",
+    "start": "node --import tsx ../../../scripts/workspace.ts compute start",
+    "build": "node --import tsx ../../../scripts/workspace.ts compute build",
+    "test": "node --import tsx ../../../scripts/workspace.ts compute test",
+    "health": "node --import tsx ../../../scripts/workspace.ts compute health",
+    "metrics": "node --import tsx ../../../scripts/workspace.ts compute metrics",
+    "deploy": "node --import tsx ../../../scripts/workspace.ts compute deploy",
+    "rollback": "node --import tsx ../../../scripts/workspace.ts compute rollback",
+    "start:release": "node --import tsx ../../../scripts/workspace.ts compute start:release"
+  }
+}

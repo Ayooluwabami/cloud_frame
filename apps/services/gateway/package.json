@@ -1,0 +1,21 @@
+{
+  "name": "@cloud-frame/gateway",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Loopback request routing",
+  "engines": {
+    "node": ">=22.14"
+  },
+  "scripts": {
+    "dev": "node --import tsx ../../../scripts/workspace.ts gateway dev",
+    "start": "node --import tsx ../../../scripts/workspace.ts gateway start",
+    "build": "node --import tsx ../../../scripts/workspace.ts gateway build",
+    "test": "node --import tsx ../../../scripts/workspace.ts gateway test",
+    "health": "node --import tsx ../../../scripts/workspace.ts gateway health",
+    "metrics": "node --import tsx ../../../scripts/workspace.ts gateway metrics",
+    "deploy": "node --import tsx ../../../scripts/workspace.ts gateway deploy",
+    "rollback": "node --import tsx ../../../scripts/workspace.ts gateway rollback",
+    "start:release": "node --import tsx ../../../scripts/workspace.ts gateway start:release"
+  }
+}

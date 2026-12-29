@@ -1,0 +1,21 @@
+{
+  "name": "@cloud-frame/worker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Simulation queue and scheduled maintenance",
+  "engines": {
+    "node": ">=22.14"
+  },
+  "scripts": {
+    "dev": "node --import tsx ../../scripts/workspace.ts worker dev",
+    "start": "node --import tsx ../../scripts/workspace.ts worker start",
+    "build": "node --import tsx ../../scripts/workspace.ts worker build",
+    "test": "node --import tsx ../../scripts/workspace.ts worker test",
+    "health": "node --import tsx ../../scripts/workspace.ts worker health",
+    "metrics": "node --import tsx ../../scripts/workspace.ts worker metrics",
+    "deploy": "node --import tsx ../../scripts/workspace.ts worker deploy",
+    "rollback": "node --import tsx ../../scripts/workspace.ts worker rollback",
+    "start:release": "node --import tsx ../../scripts/workspace.ts worker start:release"
+  }
+}

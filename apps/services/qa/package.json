@@ -1,0 +1,22 @@
+{
+  "name": "@cloud-frame/qa",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "API method and path parity across specifications",
+  "engines": {
+    "node": ">=22.14"
+  },
+  "scripts": {
+    "dev": "node --import tsx ../../../scripts/workspace.ts qa dev",
+    "start": "node --import tsx ../../../scripts/workspace.ts qa start",
+    "build": "node --import tsx ../../../scripts/workspace.ts qa build",
+    "test": "node --import tsx ../../../scripts/workspace.ts qa test",
+    "health": "node --import tsx ../../../scripts/workspace.ts qa health",
+    "metrics": "node --import tsx ../../../scripts/workspace.ts qa metrics",
+    "deploy": "node --import tsx ../../../scripts/workspace.ts qa deploy",
+    "rollback": "node --import tsx ../../../scripts/workspace.ts qa rollback",
+    "start:release": "node --import tsx ../../../scripts/workspace.ts qa start:release",
+    "report": "node --import tsx ../../../scripts/workspace.ts qa report"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "@cloud-frame/containers",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Application operations and history",
+  "engines": {
+    "node": ">=22.14"
+  },
+  "scripts": {
+    "dev": "node --import tsx ../../../scripts/workspace.ts containers dev",
+    "start": "node --import tsx ../../../scripts/workspace.ts containers start",
+    "build": "node --import tsx ../../../scripts/workspace.ts containers build",
+    "test": "node --import tsx ../../../scripts/workspace.ts containers test",
+    "health": "node --import tsx ../../../scripts/workspace.ts containers health",
+    "metrics": "node --import tsx ../../../scripts/workspace.ts containers metrics",
+    "deploy": "node --import tsx ../../../scripts/workspace.ts containers deploy",
+    "rollback": "node --import tsx ../../../scripts/workspace.ts containers rollback",
+    "start:release": "node --import tsx ../../../scripts/workspace.ts containers start:release"
+  }
+}

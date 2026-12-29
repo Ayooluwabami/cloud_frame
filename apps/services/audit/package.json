@@ -1,0 +1,21 @@
+{
+  "name": "@cloud-frame/audit",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Read-only project audit history",
+  "engines": {
+    "node": ">=22.14"
+  },
+  "scripts": {
+    "dev": "node --import tsx ../../../scripts/workspace.ts audit dev",
+    "start": "node --import tsx ../../../scripts/workspace.ts audit start",
+    "build": "node --import tsx ../../../scripts/workspace.ts audit build",
+    "test": "node --import tsx ../../../scripts/workspace.ts audit test",
+    "health": "node --import tsx ../../../scripts/workspace.ts audit health",
+    "metrics": "node --import tsx ../../../scripts/workspace.ts audit metrics",
+    "deploy": "node --import tsx ../../../scripts/workspace.ts audit deploy",
+    "rollback": "node --import tsx ../../../scripts/workspace.ts audit rollback",
+    "start:release": "node --import tsx ../../../scripts/workspace.ts audit start:release"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "@cloud-frame/backend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Project management and database health",
+  "engines": {
+    "node": ">=22.14"
+  },
+  "scripts": {
+    "dev": "node --import tsx ../../../scripts/workspace.ts backend dev",
+    "start": "node --import tsx ../../../scripts/workspace.ts backend start",
+    "build": "node --import tsx ../../../scripts/workspace.ts backend build",
+    "test": "node --import tsx ../../../scripts/workspace.ts backend test",
+    "health": "node --import tsx ../../../scripts/workspace.ts backend health",
+    "metrics": "node --import tsx ../../../scripts/workspace.ts backend metrics",
+    "deploy": "node --import tsx ../../../scripts/workspace.ts backend deploy",
+    "rollback": "node --import tsx ../../../scripts/workspace.ts backend rollback",
+    "start:release": "node --import tsx ../../../scripts/workspace.ts backend start:release"
+  }
+}

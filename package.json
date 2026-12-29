@@ -26,7 +26,18 @@
     "host": "node --import tsx scripts/host.ts",
     "pairing": "node --import tsx scripts/pairing.ts",
     "service": "node --import tsx apps/services/main.ts",
-    "dev:services": "node --import tsx apps/services/main.ts all"
+    "dev:services": "node --import tsx apps/services/main.ts all",
+    "services:init": "node --import tsx scripts/service-profile.ts",
+    "services:isolated": "CF_ISOLATED=1 node --import tsx apps/services/main.ts all",
+    "release:service": "node --import tsx scripts/service-release.ts",
+    "build": "npm run build --workspaces",
+    "start": "npm run services:isolated",
+    "test:services": "npm test --workspaces",
+    "health": "npm run health --workspaces",
+    "metrics": "npm run metrics --workspaces",
+    "deploy:services": "node --import tsx scripts/fleet.ts deploy",
+    "rollback:services": "node --import tsx scripts/fleet.ts rollback",
+    "start:releases": "node --import tsx scripts/fleet.ts start"
   },
   "dependencies": {
     "ajv": "8.20.0",
@@ -36,8 +47,13 @@
   "devDependencies": {
     "@types/node": "22.20.8",
     "@types/pg": "8.23.1",
+    "esbuild": "0.28.2",
     "tsx": "4.23.16",
     "typescript": "5.9.3",
     "yaml": "2.9.1"
-  }
+  },
+  "workspaces": [
+    "apps/services/*",
+    "apps/worker"
+  ]
 }

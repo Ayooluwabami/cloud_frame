@@ -1,0 +1,22 @@
+{
+  "name": "@cloud-frame/integrations",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "API and Postman specifications",
+  "engines": {
+    "node": ">=22.14"
+  },
+  "scripts": {
+    "dev": "node --import tsx ../../../scripts/workspace.ts integrations dev",
+    "start": "node --import tsx ../../../scripts/workspace.ts integrations start",
+    "build": "node --import tsx ../../../scripts/workspace.ts integrations build",
+    "test": "node --import tsx ../../../scripts/workspace.ts integrations test",
+    "health": "node --import tsx ../../../scripts/workspace.ts integrations health",
+    "metrics": "node --import tsx ../../../scripts/workspace.ts integrations metrics",
+    "deploy": "node --import tsx ../../../scripts/workspace.ts integrations deploy",
+    "rollback": "node --import tsx ../../../scripts/workspace.ts integrations rollback",
+    "start:release": "node --import tsx ../../../scripts/workspace.ts integrations start:release",
+    "report": "node --import tsx ../../../scripts/workspace.ts integrations report"
+  }
+}

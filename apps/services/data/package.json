@@ -1,0 +1,21 @@
+{
+  "name": "@cloud-frame/data",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Managed data, backups and secrets",
+  "engines": {
+    "node": ">=22.14"
+  },
+  "scripts": {
+    "dev": "node --import tsx ../../../scripts/workspace.ts data dev",
+    "start": "node --import tsx ../../../scripts/workspace.ts data start",
+    "build": "node --import tsx ../../../scripts/workspace.ts data build",
+    "test": "node --import tsx ../../../scripts/workspace.ts data test",
+    "health": "node --import tsx ../../../scripts/workspace.ts data health",
+    "metrics": "node --import tsx ../../../scripts/workspace.ts data metrics",
+    "deploy": "node --import tsx ../../../scripts/workspace.ts data deploy",
+    "rollback": "node --import tsx ../../../scripts/workspace.ts data rollback",
+    "start:release": "node --import tsx ../../../scripts/workspace.ts data start:release"
+  }
+}

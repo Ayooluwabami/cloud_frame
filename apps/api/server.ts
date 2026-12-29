@@ -2,23 +2,28 @@ import {createServer} from 'node:http';
 import {randomUUID} from 'node:crypto';
 import {ControlPlane,ApiError} from '../../packages/control-plane/service.js';
 import {identify,send} from './http.js';
-import {frontend} from '../services/frontend.js';
+import {frontend} from '../services/frontend/index.js';
 import {route} from '../services/routes.js';
 const handlers={
- platform:()=>import('../services/platform.js'),
- academy:()=>import('../services/academy.js'),
- identity:()=>import('../services/identity.js'),
- data:()=>import('../services/data.js'),
- containers:()=>import('../services/containers.js'),
- compute:()=>import('../services/compute.js'),
- networking:()=>import('../services/networking.js'),
- sre:()=>import('../services/sre.js'),
- product:()=>import('../services/product.js'),
- backend:()=>import('../services/backend.js'),
- recovery:()=>import('../services/recovery.js'),
- finops:()=>import('../services/finops.js'),
- observability:()=>import('../services/observability.js'),
- storage:()=>import('../services/storage.js'),
+ secrets:()=>import('../services/secrets/index.js'),
+ memberships:()=>import('../services/memberships/index.js'),
+ certificates:()=>import('../services/certificates/index.js'),
+ audit:()=>import('../services/audit/index.js'),
+ library:()=>import('../services/library/index.js'),
+ platform:()=>import('../services/platform/index.js'),
+ academy:()=>import('../services/academy/index.js'),
+ identity:()=>import('../services/identity/index.js'),
+ data:()=>import('../services/data/index.js'),
+ containers:()=>import('../services/containers/index.js'),
+ compute:()=>import('../services/compute/index.js'),
+ networking:()=>import('../services/networking/index.js'),
+ sre:()=>import('../services/sre/index.js'),
+ product:()=>import('../services/product/index.js'),
+ backend:()=>import('../services/backend/index.js'),
+ recovery:()=>import('../services/recovery/index.js'),
+ finops:()=>import('../services/finops/index.js'),
+ observability:()=>import('../services/observability/index.js'),
+ storage:()=>import('../services/storage/index.js'),
 };
 export function server(service:ControlPlane,tokens:{operator:string;other:string},only?:string){
  return createServer(async(req,res)=>{

@@ -1,0 +1,22 @@
+{
+  "name": "@cloud-frame/architecture",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Route map and decision record hashes",
+  "engines": {
+    "node": ">=22.14"
+  },
+  "scripts": {
+    "dev": "node --import tsx ../../../scripts/workspace.ts architecture dev",
+    "start": "node --import tsx ../../../scripts/workspace.ts architecture start",
+    "build": "node --import tsx ../../../scripts/workspace.ts architecture build",
+    "test": "node --import tsx ../../../scripts/workspace.ts architecture test",
+    "health": "node --import tsx ../../../scripts/workspace.ts architecture health",
+    "metrics": "node --import tsx ../../../scripts/workspace.ts architecture metrics",
+    "deploy": "node --import tsx ../../../scripts/workspace.ts architecture deploy",
+    "rollback": "node --import tsx ../../../scripts/workspace.ts architecture rollback",
+    "start:release": "node --import tsx ../../../scripts/workspace.ts architecture start:release",
+    "report": "node --import tsx ../../../scripts/workspace.ts architecture report"
+  }
+}

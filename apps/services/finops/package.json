@@ -1,0 +1,21 @@
+{
+  "name": "@cloud-frame/finops",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Usage and quota",
+  "engines": {
+    "node": ">=22.14"
+  },
+  "scripts": {
+    "dev": "node --import tsx ../../../scripts/workspace.ts finops dev",
+    "start": "node --import tsx ../../../scripts/workspace.ts finops start",
+    "build": "node --import tsx ../../../scripts/workspace.ts finops build",
+    "test": "node --import tsx ../../../scripts/workspace.ts finops test",
+    "health": "node --import tsx ../../../scripts/workspace.ts finops health",
+    "metrics": "node --import tsx ../../../scripts/workspace.ts finops metrics",
+    "deploy": "node --import tsx ../../../scripts/workspace.ts finops deploy",
+    "rollback": "node --import tsx ../../../scripts/workspace.ts finops rollback",
+    "start:release": "node --import tsx ../../../scripts/workspace.ts finops start:release"
+  }
+}

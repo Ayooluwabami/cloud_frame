@@ -1,0 +1,22 @@
+{
+  "name": "@cloud-frame/design",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Console stylesheet inventory and palette",
+  "engines": {
+    "node": ">=22.14"
+  },
+  "scripts": {
+    "dev": "node --import tsx ../../../scripts/workspace.ts design dev",
+    "start": "node --import tsx ../../../scripts/workspace.ts design start",
+    "build": "node --import tsx ../../../scripts/workspace.ts design build",
+    "test": "node --import tsx ../../../scripts/workspace.ts design test",
+    "health": "node --import tsx ../../../scripts/workspace.ts design health",
+    "metrics": "node --import tsx ../../../scripts/workspace.ts design metrics",
+    "deploy": "node --import tsx ../../../scripts/workspace.ts design deploy",
+    "rollback": "node --import tsx ../../../scripts/workspace.ts design rollback",
+    "start:release": "node --import tsx ../../../scripts/workspace.ts design start:release",
+    "report": "node --import tsx ../../../scripts/workspace.ts design report"
+  }
+}

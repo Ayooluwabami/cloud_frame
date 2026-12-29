@@ -1,0 +1,22 @@
+{
+  "name": "@cloud-frame/supplychain",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Pinned v2 guest kit integrity",
+  "engines": {
+    "node": ">=22.14"
+  },
+  "scripts": {
+    "dev": "node --import tsx ../../../scripts/workspace.ts supplychain dev",
+    "start": "node --import tsx ../../../scripts/workspace.ts supplychain start",
+    "build": "node --import tsx ../../../scripts/workspace.ts supplychain build",
+    "test": "node --import tsx ../../../scripts/workspace.ts supplychain test",
+    "health": "node --import tsx ../../../scripts/workspace.ts supplychain health",
+    "metrics": "node --import tsx ../../../scripts/workspace.ts supplychain metrics",
+    "deploy": "node --import tsx ../../../scripts/workspace.ts supplychain deploy",
+    "rollback": "node --import tsx ../../../scripts/workspace.ts supplychain rollback",
+    "start:release": "node --import tsx ../../../scripts/workspace.ts supplychain start:release",
+    "report": "node --import tsx ../../../scripts/workspace.ts supplychain report"
+  }
+}

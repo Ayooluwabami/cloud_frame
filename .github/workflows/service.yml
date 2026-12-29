@@ -1,0 +1,30 @@
+name: Build one simulation service
+on:
+  workflow_dispatch:
+    inputs:
+      service:
+        description: Workspace name without the Cloud Frame scope
+        type: string
+        required: true
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    env:
+      SERVICE: ${{ inputs.service }}
+      CF_REVISION: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: node --import tsx scripts/test-service.ts "$SERVICE"
+      - run: node --import tsx scripts/service-release.ts build "$SERVICE"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: simulation-${{ inputs.service }}-${{ github.sha }}
+          path: .local/releases/${{ inputs.service }}/
+          if-no-files-found: error

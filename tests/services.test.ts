@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {mkdtemp,rmdir} from 'node:fs/promises';
 import {once} from 'node:events';
-import {gateway} from '../apps/services/gateway.js';
+import {gateway} from '../apps/services/gateway/index.js';
 import {domains} from '../apps/services/routes.js';
 import {reports} from '../apps/services/reports.js';
 import {server} from '../apps/api/server.js';
@@ -13,7 +13,7 @@ test('each documented operation maps to a domain and both contracts agree',async
  assert.equal(result.matches,true);
  assert.equal(result.operations.length,43);
  assert.deepEqual(new Set([...result.operations.map(row=>row.owner),'frontend']),new Set(domains));
- assert.equal(domains.length+Object.keys(reports).length,23);
+ assert.equal(domains.length+Object.keys(reports).length,28);
 });
 test('private service isolation, authentication and unavailable routes',async t=>{
  const dir=await mkdtemp('/tmp/cf-services-');

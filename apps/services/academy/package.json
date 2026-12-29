@@ -1,0 +1,21 @@
+{
+  "name": "@cloud-frame/academy",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Labs, courses, learning and certificate verification",
+  "engines": {
+    "node": ">=22.14"
+  },
+  "scripts": {
+    "dev": "node --import tsx ../../../scripts/workspace.ts academy dev",
+    "start": "node --import tsx ../../../scripts/workspace.ts academy start",
+    "build": "node --import tsx ../../../scripts/workspace.ts academy build",
+    "test": "node --import tsx ../../../scripts/workspace.ts academy test",
+    "health": "node --import tsx ../../../scripts/workspace.ts academy health",
+    "metrics": "node --import tsx ../../../scripts/workspace.ts academy metrics",
+    "deploy": "node --import tsx ../../../scripts/workspace.ts academy deploy",
+    "rollback": "node --import tsx ../../../scripts/workspace.ts academy rollback",
+    "start:release": "node --import tsx ../../../scripts/workspace.ts academy start:release"
+  }
+}

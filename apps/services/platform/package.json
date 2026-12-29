@@ -1,0 +1,21 @@
+{
+  "name": "@cloud-frame/platform",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Host inventory, previews, readiness and simulated lifecycle",
+  "engines": {
+    "node": ">=22.14"
+  },
+  "scripts": {
+    "dev": "node --import tsx ../../../scripts/workspace.ts platform dev",
+    "start": "node --import tsx ../../../scripts/workspace.ts platform start",
+    "build": "node --import tsx ../../../scripts/workspace.ts platform build",
+    "test": "node --import tsx ../../../scripts/workspace.ts platform test",
+    "health": "node --import tsx ../../../scripts/workspace.ts platform health",
+    "metrics": "node --import tsx ../../../scripts/workspace.ts platform metrics",
+    "deploy": "node --import tsx ../../../scripts/workspace.ts platform deploy",
+    "rollback": "node --import tsx ../../../scripts/workspace.ts platform rollback",
+    "start:release": "node --import tsx ../../../scripts/workspace.ts platform start:release"
+  }
+}

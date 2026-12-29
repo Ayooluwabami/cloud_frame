@@ -1,0 +1,21 @@
+{
+  "name": "@cloud-frame/identity",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Accounts, profiles and membership",
+  "engines": {
+    "node": ">=22.14"
+  },
+  "scripts": {
+    "dev": "node --import tsx ../../../scripts/workspace.ts identity dev",
+    "start": "node --import tsx ../../../scripts/workspace.ts identity start",
+    "build": "node --import tsx ../../../scripts/workspace.ts identity build",
+    "test": "node --import tsx ../../../scripts/workspace.ts identity test",
+    "health": "node --import tsx ../../../scripts/workspace.ts identity health",
+    "metrics": "node --import tsx ../../../scripts/workspace.ts identity metrics",
+    "deploy": "node --import tsx ../../../scripts/workspace.ts identity deploy",
+    "rollback": "node --import tsx ../../../scripts/workspace.ts identity rollback",
+    "start:release": "node --import tsx ../../../scripts/workspace.ts identity start:release"
+  }
+}

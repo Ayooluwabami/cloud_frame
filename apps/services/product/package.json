@@ -1,0 +1,21 @@
+{
+  "name": "@cloud-frame/product",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Catalogue",
+  "engines": {
+    "node": ">=22.14"
+  },
+  "scripts": {
+    "dev": "node --import tsx ../../../scripts/workspace.ts product dev",
+    "start": "node --import tsx ../../../scripts/workspace.ts product start",
+    "build": "node --import tsx ../../../scripts/workspace.ts product build",
+    "test": "node --import tsx ../../../scripts/workspace.ts product test",
+    "health": "node --import tsx ../../../scripts/workspace.ts product health",
+    "metrics": "node --import tsx ../../../scripts/workspace.ts product metrics",
+    "deploy": "node --import tsx ../../../scripts/workspace.ts product deploy",
+    "rollback": "node --import tsx ../../../scripts/workspace.ts product rollback",
+    "start:release": "node --import tsx ../../../scripts/workspace.ts product start:release"
+  }
+}

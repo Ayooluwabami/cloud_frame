@@ -1,0 +1,21 @@
+{
+  "name": "@cloud-frame/sre",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Operator status",
+  "engines": {
+    "node": ">=22.14"
+  },
+  "scripts": {
+    "dev": "node --import tsx ../../../scripts/workspace.ts sre dev",
+    "start": "node --import tsx ../../../scripts/workspace.ts sre start",
+    "build": "node --import tsx ../../../scripts/workspace.ts sre build",
+    "test": "node --import tsx ../../../scripts/workspace.ts sre test",
+    "health": "node --import tsx ../../../scripts/workspace.ts sre health",
+    "metrics": "node --import tsx ../../../scripts/workspace.ts sre metrics",
+    "deploy": "node --import tsx ../../../scripts/workspace.ts sre deploy",
+    "rollback": "node --import tsx ../../../scripts/workspace.ts sre rollback",
+    "start:release": "node --import tsx ../../../scripts/workspace.ts sre start:release"
+  }
+}

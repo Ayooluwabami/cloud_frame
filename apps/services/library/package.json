@@ -1,0 +1,21 @@
+{
+  "name": "@cloud-frame/library",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Machine image, template and snapshot library",
+  "engines": {
+    "node": ">=22.14"
+  },
+  "scripts": {
+    "dev": "node --import tsx ../../../scripts/workspace.ts library dev",
+    "start": "node --import tsx ../../../scripts/workspace.ts library start",
+    "build": "node --import tsx ../../../scripts/workspace.ts library build",
+    "test": "node --import tsx ../../../scripts/workspace.ts library test",
+    "health": "node --import tsx ../../../scripts/workspace.ts library health",
+    "metrics": "node --import tsx ../../../scripts/workspace.ts library metrics",
+    "deploy": "node --import tsx ../../../scripts/workspace.ts library deploy",
+    "rollback": "node --import tsx ../../../scripts/workspace.ts library rollback",
+    "start:release": "node --import tsx ../../../scripts/workspace.ts library start:release"
+  }
+}

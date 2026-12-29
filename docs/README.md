@@ -45,3 +45,5 @@ PRD defines product outcomes; SRS defines mandatory behaviour; Architecture defi
 [Portable media preparation and supervised boot](design/SUPERVISED_BOOT.md)
 
 - [Local service boundaries and department ownership](design/SERVICES.md)
+
+- [API decomposition and gateway diagram](design/API_BOUNDARIES.md)
